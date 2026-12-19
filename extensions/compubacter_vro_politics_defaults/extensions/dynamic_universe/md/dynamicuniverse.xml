@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<diff>
+  <replace sel="/mdscript/cues/cue[@name='Init']/actions/set_value[@name='$DUDVT.$DUDynamicDebug']/@exact">false</replace>
+  <replace sel="/mdscript/cues/cue[@name='Init']/actions/set_value[@name='$DUDVT.$DUDynamicWarEnable']/@exact">true</replace>
+  <replace sel="/mdscript/cues/cue[@name='Init']/actions/set_value[@name='$DUDVT.$DUDynamicNewsEnable']/@exact">true</replace>
+  <replace sel="/mdscript/cues/cue[@name='Init']/actions/set_value[@name='$DUDVT.$DUVassalEnable']/@exact">true</replace>
+  <replace sel="/mdscript/cues/cue[@name='Init']/actions/set_value[@name='$DUDVT.$DUDynamicNewsEnableNotifications']/@exact">true</replace>
+  <replace sel="/mdscript/cues/cue[@name='Init']/actions/set_value[@name='$DUDVT.$DUDynamicNewsEnableLogbook']/@exact">true</replace>
+  <replace sel="/mdscript/cues/cue[@name='Init']/actions/set_value[@name='$DUDVT.$DUDynamicNewsKnownFactionsOnly']/@exact">true</replace>
+</diff>

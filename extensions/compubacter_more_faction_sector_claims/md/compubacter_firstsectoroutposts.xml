@@ -1,0 +1,350 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mdscript name="Compubacter_FirstSectorOutposts">
+  <cues>
+    <cue name="Initialise">
+      <actions>
+        <set_value name="$Projects" exact="table[]"/>
+      </actions>
+      <cues>
+        <cue name="ReviewFirstOutposts" checkinterval="30min" instantiate="true">
+          <delay exact="10min"/>
+          <actions>
+            <do_if value="$LastRecovery?">
+              <remove_value name="$LastRecovery"/>
+            </do_if>
+            <do_if value="$SurvivingStations?">
+              <remove_value name="$SurvivingStations"/>
+            </do_if>
+            <do_if value="$Factions?">
+              <remove_value name="$Factions"/>
+            </do_if>
+            <do_if value="$StationOwner?">
+              <remove_value name="$StationOwner"/>
+            </do_if>
+            <run_actions ref="RunRecoveryReview">
+              <param name="Projects" value="$Projects"/>
+            </run_actions>
+          </actions>
+        </cue>
+      </cues>
+    </cue>
+    <library name="QueueFirstOutpost" purpose="run_actions">
+      <params>
+        <param name="Faction"/>
+        <param name="Projects"/>
+      </params>
+      <actions>
+        <do_if value="not $Faction.willclaimspace">
+          <return/>
+        </do_if>
+        <find_sector name="$OwnedSector" owner="$Faction"/>
+        <find_sector name="$ContestedSector" contestedby="$Faction"/>
+        <do_if value="$OwnedSector or $ContestedSector">
+          <return/>
+        </do_if>
+        <set_value name="$Attempt" exact="table[$SiteDetails = '', $Status = 'checking', $HomeStations = 0, $HomeSites = 0, $NeighbourSites = 0, $Tried = 0, $CreateRejected = 0, $BuildRejected = 0, $RetrofitSkipped = 0, $LastSector = null]"/>
+        <do_if value="not $Faction.isactive">
+          <set_value name="$Attempt.$Status" exact="'inactive faction'"/>
+          <return value="$Attempt"/>
+        </do_if>
+        <set_value name="$ExistingProject" exact="@$Projects.{$Faction}"/>
+        <do_if value="@$ExistingProject.exists and not $ExistingProject.iswreck and $ExistingProject.trueowner == $Faction">
+          <check_object object="$ExistingProject" result="$ProjectStillBuilding">
+            <match hasbuildingtask="true"/>
+          </check_object>
+          <do_if value="$ProjectStillBuilding">
+            <set_value name="$Attempt.$Status" exact="'project still building'"/>
+            <set_value name="$Attempt.$LastSector" exact="$ExistingProject.sector"/>
+            <return value="$Attempt"/>
+          </do_if>
+        </do_if>
+        <find_station_by_true_owner name="$HomeStations" faction="$Faction" space="player.galaxy" checkoperational="true" multiple="true"/>
+        <set_value name="$Attempt.$HomeStations" exact="$HomeStations.count"/>
+        <run_actions ref="FindVacantHomeSector" result="$HomeSites">
+          <param name="HomeStations" value="$HomeStations"/>
+          <param name="Projects" value="$Projects"/>
+          <param name="Attempt" value="$Attempt"/>
+        </run_actions>
+        <set_value name="$Attempt.$HomeSites" exact="$HomeSites.count"/>
+        <run_actions ref="TryRecoverySites" result="$Queued">
+          <param name="Faction" value="$Faction"/>
+          <param name="Sites" value="$HomeSites"/>
+          <param name="Attempt" value="$Attempt"/>
+          <param name="AllowRetrofit" value="true"/>
+        </run_actions>
+        <do_if value="not $Queued">
+          <run_actions ref="FindVacantNeighbour" result="$NeighbourSites">
+            <param name="HomeStations" value="$HomeStations"/>
+            <param name="Attempt" value="$Attempt"/>
+          </run_actions>
+          <set_value name="$Attempt.$NeighbourSites" exact="$NeighbourSites.count"/>
+          <run_actions ref="TryRecoverySites" result="$Queued">
+            <param name="Faction" value="$Faction"/>
+            <param name="Sites" value="$NeighbourSites"/>
+            <param name="Attempt" value="$Attempt"/>
+          </run_actions>
+        </do_if>
+        <do_if value="$Queued">
+          <set_value name="$Projects.{$Faction}" exact="$Queued"/>
+        </do_if>
+        <do_elseif value="$Attempt.$Tried">
+          <set_value name="$Attempt.$Status" exact="'all eligible sites rejected'"/>
+        </do_elseif>
+        <do_else>
+          <set_value name="$Attempt.$Status" exact="'no eligible site'"/>
+        </do_else>
+        <return value="$Attempt"/>
+      </actions>
+    </library>
+    <library name="FindVacantNeighbour" purpose="run_actions">
+      <params>
+        <param name="HomeStations"/>
+        <param name="Attempt"/>
+      </params>
+      <actions>
+        <set_value name="$CheckedSectors" exact="[]"/>
+        <set_value name="$CheckedTargets" exact="[]"/>
+        <set_value name="$Candidates" exact="[]"/>
+        <do_for_each name="$HomeStation" in="$HomeStations">
+          <set_value name="$HomeSector" exact="$HomeStation.sector"/>
+          <do_if value="not $HomeSector or $CheckedSectors.indexof.{$HomeSector}">
+            <continue/>
+          </do_if>
+          <append_to_list name="$CheckedSectors" exact="$HomeSector"/>
+          <find_gate name="$Gates" space="$HomeSector" active="true" multiple="true"/>
+          <find_highway_entry_gate name="$Gates" space="$HomeSector" superhighwaygate="true" append="true" multiple="true"/>
+          <do_if value="not $Gates.count">
+            <set_value name="$Attempt.$SiteDetails" exact="$Attempt.$SiteDetails + '  nearby from %1 (%2): no active gate or superhighway entry\n'.[$HomeSector.knownname, $HomeSector]"/>
+          </do_if>
+          <do_for_each name="$Gate" in="$Gates">
+            <set_value name="$Target" exact="@$Gate.destination.sector"/>
+            <do_if value="not $Target">
+              <set_value name="$Attempt.$SiteDetails" exact="$Attempt.$SiteDetails + '  nearby from %1 (%2), gate %3: no destination sector\n'.[$HomeSector.knownname, $HomeSector, $Gate.idcode]"/>
+              <continue/>
+            </do_if>
+            <do_if value="$Target == $HomeSector">
+              <set_value name="$Attempt.$SiteDetails" exact="$Attempt.$SiteDetails + '  nearby from %1 (%2), gate %3: destination is the same sector\n'.[$HomeSector.knownname, $HomeSector, $Gate.idcode]"/>
+              <continue/>
+            </do_if>
+            <do_if value="$CheckedTargets.indexof.{$Target}">
+              <continue/>
+            </do_if>
+            <append_to_list name="$CheckedTargets" exact="$Target"/>
+            <run_actions ref="GetSectorRejection" result="$Rejection">
+              <param name="Sector" value="$Target"/>
+            </run_actions>
+            <do_if value="$Rejection">
+              <set_value name="$Attempt.$SiteDetails" exact="$Attempt.$SiteDetails + '  nearby %1 (%2) from %3: %4\n'.[$Target.knownname, $Target, $HomeSector.knownname, $Rejection]"/>
+              <continue/>
+            </do_if>
+            <find_station name="$OccupyingStation" space="$Target" checkoperational="false">
+              <match state="componentstate.wreck" negate="true"/>
+            </find_station>
+            <do_if value="not $OccupyingStation">
+              <append_to_list name="$Candidates" exact="$Target"/>
+            </do_if>
+            <do_else>
+              <set_value name="$Attempt.$SiteDetails" exact="$Attempt.$SiteDetails + '  nearby %1 (%2) from %3: occupied by station %4 (%5)\n'.[$Target.knownname, $Target, $HomeSector.knownname, $OccupyingStation.idcode, $OccupyingStation.trueowner.id]"/>
+            </do_else>
+          </do_for_each>
+        </do_for_each>
+        <return value="$Candidates"/>
+      </actions>
+    </library>
+    <library name="FindVacantHomeSector" purpose="run_actions">
+      <params>
+        <param name="HomeStations"/>
+        <param name="Projects"/>
+        <param name="Attempt"/>
+      </params>
+      <actions>
+        <set_value name="$Candidates" exact="[]"/>
+        <set_value name="$Visited" exact="[]"/>
+        <do_for_each name="$Home" in="$HomeStations">
+          <set_value name="$Sector" exact="$Home.sector"/>
+          <do_if value="not $Sector">
+            <set_value name="$Attempt.$SiteDetails" exact="$Attempt.$SiteDetails + '  home station %1: no sector\n'.[$Home.idcode]"/>
+            <continue/>
+          </do_if>
+          <do_if value="$Visited.indexof.{$Sector}">
+            <continue/>
+          </do_if>
+          <append_to_list name="$Visited" exact="$Sector"/>
+          <run_actions ref="GetSectorRejection" result="$Rejection">
+            <param name="Sector" value="$Sector"/>
+          </run_actions>
+          <do_if value="$Rejection">
+            <set_value name="$Attempt.$SiteDetails" exact="$Attempt.$SiteDetails + '  home %1 (%2): %3\n'.[$Sector.knownname, $Sector, $Rejection]"/>
+            <continue/>
+          </do_if>
+          <find_station name="$Claim" space="$Sector" canclaimownership="true"/>
+          <find_station name="$PlannedPlatform" space="$Sector" planneddefencestation="true" checkoperational="false">
+            <match state="componentstate.wreck" negate="true"/>
+          </find_station>
+          <set_value name="$SectorReserved" exact="false"/>
+          <do_for_each valuename="$Project" in="$Projects">
+            <do_if value="@$Project.exists and not $Project.iswreck and $Project.sector == $Sector">
+              <check_object object="$Project" result="$ProjectInProgress">
+                <match hasbuildingtask="true"/>
+              </check_object>
+              <do_if value="$ProjectInProgress">
+                <set_value name="$SectorReserved" exact="true"/>
+                <break/>
+              </do_if>
+            </do_if>
+          </do_for_each>
+          <do_if value="not $Claim and not $PlannedPlatform and not $SectorReserved">
+            <append_to_list name="$Candidates" exact="$Sector"/>
+          </do_if>
+          <do_elseif value="$Claim">
+            <set_value name="$Attempt.$SiteDetails" exact="$Attempt.$SiteDetails + '  home %1 (%2): existing claim station %3 (%4)\n'.[$Sector.knownname, $Sector, $Claim.idcode, $Claim.trueowner.id]"/>
+          </do_elseif>
+          <do_elseif value="$PlannedPlatform">
+            <set_value name="$Attempt.$SiteDetails" exact="$Attempt.$SiteDetails + '  home %1 (%2): planned defence station %3 (%4)\n'.[$Sector.knownname, $Sector, $PlannedPlatform.idcode, $PlannedPlatform.trueowner.id]"/>
+          </do_elseif>
+          <do_else>
+            <set_value name="$Attempt.$SiteDetails" exact="$Attempt.$SiteDetails + '  home %1 (%2): reserved by an active recovery project\n'.[$Sector.knownname, $Sector]"/>
+          </do_else>
+        </do_for_each>
+        <return value="$Candidates"/>
+      </actions>
+    </library>
+    <library name="ExtendVacantStation" purpose="run_actions">
+      <params>
+        <param name="Faction"/>
+        <param name="Sector"/>
+      </params>
+      <actions>
+        <find_station_by_true_owner name="$Station" faction="$Faction" space="$Sector" checkoperational="true" hasfixedconstruction="false" hasbuildingtask="false"/>
+        <do_if value="not $Station">
+          <return/>
+        </do_if>
+        <set_value name="$Base" exact="@$Station.plannedconstruction.sequence"/>
+        <do_if value="not $Base or not $Base.count">
+          <return/>
+        </do_if>
+        <!-- Keep the current layout and require a real snap connection inside the current plot. -->
+        <create_construction_sequence station="$Station" base="$Base" macros="[macro.defence_arg_claim_01_macro]" connectors="[]" timeout="50ms" failsafe="false">
+          <immediate result="$Expanded"/>
+        </create_construction_sequence>
+        <do_if value="not $Expanded or $Expanded.count != ($Base.count + 1)">
+          <return/>
+        </do_if>
+        <add_build_to_expand_station object="$Station.buildstorage" buildobject="$Station" constructionplan="$Expanded" result="$BuildID"/>
+        <do_if value="$BuildID">
+          <return value="$Station"/>
+        </do_if>
+      </actions>
+    </library>
+    <library name="TryRecoverySites" purpose="run_actions">
+      <params>
+        <param name="Faction"/>
+        <param name="Sites"/>
+        <param name="Attempt"/>
+        <param name="AllowRetrofit" default="false"/>
+      </params>
+      <actions>
+        <do_for_each name="$Sector" in="$Sites">
+          <set_value name="$Attempt.$Tried" operation="add"/>
+          <set_value name="$Attempt.$LastSector" exact="$Sector"/>
+          <do_if value="$AllowRetrofit and $Faction != faction.xenon">
+            <run_actions ref="ExtendVacantStation" result="$Retrofit">
+              <param name="Faction" value="$Faction"/>
+              <param name="Sector" value="$Sector"/>
+            </run_actions>
+            <do_if value="$Retrofit">
+              <set_value name="$Attempt.$Status" exact="'retrofit queued'"/>
+              <return value="$Retrofit"/>
+            </do_if>
+            <set_value name="$Attempt.$RetrofitSkipped" operation="add"/>
+          </do_if>
+          <run_actions ref="QueueRecoveryOutpost" result="$Outpost">
+            <param name="Faction" value="$Faction"/>
+            <param name="Sector" value="$Sector"/>
+            <param name="Attempt" value="$Attempt"/>
+          </run_actions>
+          <do_if value="$Outpost">
+            <set_value name="$Attempt.$Status" exact="'outpost queued'"/>
+            <return value="$Outpost"/>
+          </do_if>
+        </do_for_each>
+      </actions>
+    </library>
+    <library name="QueueRecoveryOutpost" purpose="run_actions">
+      <params>
+        <param name="Faction"/>
+        <param name="Sector"/>
+        <param name="Attempt"/>
+      </params>
+      <actions>
+        <set_value name="$OutpostMacro" exact="macro.station_gen_factory_base_01_macro"/>
+        <set_value name="$OutpostPlan" exact="'compubacter_first_sector_outpost'"/>
+        <set_value name="$OutpostName" exact="'{20102,1101}'"/>
+        <do_if value="$Faction == faction.xenon">
+          <set_value name="$OutpostMacro" exact="macro.station_xen_defence_base_01_macro"/>
+          <set_value name="$OutpostPlan" exact="'xen_defence'"/>
+          <set_value name="$OutpostName" exact="'{20102,1401}'"/>
+        </do_if>
+        <create_station name="$Outpost" macro="$OutpostMacro" owner="$Faction" sector="$Sector" state="componentstate.construction" rawname="$OutpostName">
+          <safepos x="20km" z="20km" radius="8km" includeplotbox="true"/>
+        </create_station>
+        <do_if value="not $Outpost">
+          <set_value name="$Attempt.$CreateRejected" operation="add"/>
+          <set_value name="$Attempt.$SiteDetails" exact="$Attempt.$SiteDetails + '  site %1 (%2): station plot creation failed\n'.[$Sector.knownname, $Sector]"/>
+          <return/>
+        </do_if>
+        <add_build_to_expand_station object="$Outpost.buildstorage" buildobject="$Outpost" constructionplan="$OutpostPlan" result="$BuildID"/>
+        <do_if value="not $BuildID">
+          <set_value name="$Attempt.$BuildRejected" operation="add"/>
+          <destroy_object object="$Outpost" explosion="false"/>
+          <set_value name="$Attempt.$SiteDetails" exact="$Attempt.$SiteDetails + '  site %1 (%2): construction request rejected\n'.[$Sector.knownname, $Sector]"/>
+          <return/>
+        </do_if>
+        <return value="$Outpost"/>
+      </actions>
+    </library>
+    <library name="RunRecoveryReview" purpose="run_actions">
+      <params>
+        <param name="Projects"/>
+      </params>
+      <actions>
+        <set_value name="$Report" exact="'Recovery review at game time %1\n'.[player.age]"/>
+        <find_station name="$SurvivingStations" space="player.galaxy" checkoperational="true" multiple="true"/>
+        <set_value name="$Factions" exact="[]"/>
+        <do_for_each name="$SurvivingStation" in="$SurvivingStations">
+          <set_value name="$StationOwner" exact="$SurvivingStation.trueowner"/>
+          <do_if value="$StationOwner and $StationOwner != faction.player and $StationOwner.willclaimspace and not $Factions.indexof.{$StationOwner}">
+            <append_to_list name="$Factions" exact="$StationOwner"/>
+          </do_if>
+        </do_for_each>
+        <shuffle_list list="$Factions"/>
+        <do_for_each name="$Faction" in="$Factions">
+          <run_actions ref="QueueFirstOutpost" result="$Attempt">
+            <param name="Faction" value="$Faction"/>
+            <param name="Projects" value="$Projects"/>
+          </run_actions>
+          <do_if value="typeof $Attempt == datatype.table">
+            <set_value name="$Report" exact="$Report + '%1: %2 | home sites: %3 | nearby sites: %4 | tried: %5 | retrofits skipped: %6 | plot failures: %7 | build failures: %8 | last site: %9\n'.[$Faction.id, $Attempt.$Status, $Attempt.$HomeSites, $Attempt.$NeighbourSites, $Attempt.$Tried, $Attempt.$RetrofitSkipped, $Attempt.$CreateRejected, $Attempt.$BuildRejected, (if @$Attempt.$LastSector.exists then $Attempt.$LastSector.knownname else '-')] + '  operational home stations: %1\n'.[$Attempt.$HomeStations] + $Attempt.$SiteDetails"/>
+          </do_if>
+        </do_for_each>
+        <debug_to_file name="'latest-review.log'" directory="'faction-sector-claims'" append="false" text="$Report"/>
+      </actions>
+    </library>
+    <library name="GetSectorRejection" purpose="run_actions">
+      <params>
+        <param name="Sector"/>
+      </params>
+      <actions>
+        <do_if value="$Sector.owner != faction.ownerless">
+          <return value="'sector owned by %1'.[$Sector.owner.id]"/>
+        </do_if>
+        <do_if value="$Sector.iscontested">
+          <return value="'sector contested'"/>
+        </do_if>
+        <do_if value="not $Sector.factionlogic">
+          <return value="'faction logic disabled'"/>
+        </do_if>
+      </actions>
+    </library>
+  </cues>
+</mdscript>

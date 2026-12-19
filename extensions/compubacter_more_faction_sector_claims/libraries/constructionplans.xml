@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<diff>
+  <add sel="/plans">
+    <plan id="compubacter_first_sector_outpost" name="{20102,1101}">
+      <entry index="1" macro="defence_arg_claim_01_macro">
+        <offset>
+          <position x="-2.34" z="19.831"/>
+          <rotation yaw="0.919275"/>
+        </offset>
+      </entry>
+      <entry index="2" macro="struct_arg_base_01_macro" connection="connectionsnap001">
+        <predecessor index="1" connection="connectionsnap003"/>
+        <offset>
+          <position x="1197.506" z="0.5795"/>
+          <rotation yaw="-89.08072"/>
+        </offset>
+      </entry>
+      <entry index="3" macro="dockarea_arg_m_station_01_macro" connection="connectionsnap003">
+        <predecessor index="2" connection="connectionsnap002"/>
+        <offset>
+          <position x="1597.498" z="-5.883"/>
+          <rotation yaw="-179.08066" pitch="0.000314189"/>
+        </offset>
+      </entry>
+    </plan>
+  </add>
+</diff>

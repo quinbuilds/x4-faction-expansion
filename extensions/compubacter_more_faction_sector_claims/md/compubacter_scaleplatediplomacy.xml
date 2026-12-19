@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mdscript name="Compubacter_ScalePlateDiplomacy">
+  <cues>
+    <cue name="EnableScalePlateDiplomacy" instantiate="true">
+      <conditions>
+        <event_cue_signalled cue="md.Setup.Start"/>
+      </conditions>
+      <delay exact="1s"/>
+      <actions>
+        <!-- Setup also signals on save load. The diplomacy table exists in the main universe. -->
+        <do_if value="@md.Diplomacy.Start.$DiplomacyFactionTable.{faction.scaleplate}">
+          <do_if value="faction.scaleplate.isrelationlocked">
+            <set_faction_relation_locked faction="faction.scaleplate" locked="false"/>
+          </do_if>
+          <run_actions ref="md.Diplomacy.Diplomacy_ActivateFactionLibrary">
+            <param name="Faction" value="faction.scaleplate"/>
+            <param name="DiplomatCapable" value="true"/>
+            <param name="EventCapable" value="true"/>
+          </run_actions>
+        </do_if>
+      </actions>
+    </cue>
+    <cue name="ApplyPiratePeaceDefaults">
+      <conditions>
+        <event_cue_signalled cue="md.Setup.Start"/>
+        <check_value value="player.galaxy.macro.ismacro.{macro.xu_ep2_universe_macro}"/>
+      </conditions>
+      <delay exact="2s"/>
+      <actions>
+        <run_actions ref="ApplyPiratePeacePairs">
+          <param name="Pairs" value="[[faction.buccaneers, faction.yaki, -0.32], [faction.buccaneers, faction.scaleplate, -0.32], [faction.yaki, faction.scaleplate, -0.32]]"/>
+        </run_actions>
+      </actions>
+    </cue>
+    <cue name="ApplyFallenFamiliesPeaceDefaults">
+      <conditions>
+        <event_cue_signalled cue="md.Setup.Start"/>
+        <check_value value="player.galaxy.macro.ismacro.{macro.xu_ep2_universe_macro}"/>
+      </conditions>
+      <delay exact="2s"/>
+      <actions>
+        <run_actions ref="ApplyPiratePeacePairs">
+          <param name="Pairs" value="[[faction.buccaneers, faction.fallensplit, -0.32], [faction.yaki, faction.fallensplit, -0.32]]"/>
+        </run_actions>
+      </actions>
+    </cue>
+    <cue name="ApplyVigourSyndicatePeaceDefaults">
+      <conditions>
+        <event_cue_signalled cue="md.Setup.Start"/>
+        <check_value value="player.galaxy.macro.ismacro.{macro.xu_ep2_universe_macro}"/>
+        <check_value value="faction.loanshark?"/>
+      </conditions>
+      <delay exact="2s"/>
+      <actions>
+        <run_actions ref="ApplyPiratePeacePairs">
+          <param name="Pairs" value="[[faction.buccaneers, faction.loanshark, -0.032], [faction.yaki, faction.loanshark, -0.32], [faction.scaleplate, faction.loanshark, -0.32], [faction.fallensplit, faction.loanshark, -0.32]]"/>
+        </run_actions>
+      </actions>
+    </cue>
+    <library name="ApplyPiratePeacePairs" purpose="run_actions">
+      <params>
+        <param name="Pairs"/>
+      </params>
+      <actions>
+        <!--Update pairs still at their old hostile default, after the Scale Plate diplomacy cue.-->
+        <do_for_each name="$Pair" in="$Pairs">
+          <set_value name="$First" exact="$Pair.{1}"/>
+          <set_value name="$Second" exact="$Pair.{2}"/>
+          <do_if value="$First.relationto.{$Second} == $Pair.{3} and $Second.relationto.{$First} == $Pair.{3} and not $First.isrelationlocked and not $Second.isrelationlocked and not $First.isdiplomacyexcluded.{$Second} and not $Second.isdiplomacyexcluded.{$First}">
+            <set_faction_relation faction="$First" otherfaction="$Second" value="0"/>
+            <set_faction_relation faction="$Second" otherfaction="$First" value="0"/>
+          </do_if>
+        </do_for_each>
+      </actions>
+    </library>
+  </cues>
+</mdscript>

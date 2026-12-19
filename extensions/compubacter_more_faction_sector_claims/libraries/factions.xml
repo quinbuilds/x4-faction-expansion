@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<diff>
+  <replace sel="/factions/faction[@id='alliance']/@tags">economic privateloadout privateship protective standard watchdoguser claimspace</replace>
+  <replace sel="/factions/faction[@id='fallensplit']/@tags">noresupply pirate plunder privateloadout privateship claimspace</replace>
+  <replace sel="/factions/faction[@id='ministry']/@tags">economic police privateloadout privateship protective publicship standard watchdoguser claimspace</replace>
+  <replace sel="/factions/faction[@id='scaleplate']/@tags">economic pirate plunder privateloadout privateship protective watchdoguser claimspace</replace>
+  <replace sel="/factions/faction[@id='yaki']/@tags">pirate plunder privateloadout privateship claimspace</replace>
+  <replace sel="/factions/faction[@id='buccaneers']/relations/relation[@faction='scaleplate']/@relation">0</replace>
+  <replace sel="/factions/faction[@id='buccaneers']/relations/relation[@faction='yaki']/@relation">0</replace>
+  <replace sel="/factions/faction[@id='scaleplate']/relations/relation[@faction='buccaneers']/@relation">0</replace>
+  <replace sel="/factions/faction[@id='scaleplate']/relations/relation[@faction='yaki']/@relation">0</replace>
+  <replace sel="/factions/faction[@id='yaki']/relations/relation[@faction='buccaneers']/@relation">0</replace>
+  <replace sel="/factions/faction[@id='yaki']/relations/relation[@faction='scaleplate']/@relation">0</replace>
+  <replace sel="/factions/faction[@id='buccaneers']/relations/relation[@faction='fallensplit']/@relation">0</replace>
+  <replace sel="/factions/faction[@id='fallensplit']/relations/relation[@faction='buccaneers']/@relation">0</replace>
+  <replace sel="/factions/faction[@id='yaki']/relations/relation[@faction='fallensplit']/@relation">0</replace>
+  <replace sel="/factions/faction[@id='fallensplit']/relations/relation[@faction='yaki']/@relation">0</replace>
+  <replace sel="/factions/faction[@id='buccaneers']/relations/relation[@faction='loanshark']/@relation" silent="true">0</replace>
+  <replace sel="/factions/faction[@id='loanshark']/relations/relation[@faction='buccaneers']/@relation" silent="true">0</replace>
+  <replace sel="/factions/faction[@id='yaki']/relations/relation[@faction='loanshark']/@relation" silent="true">0</replace>
+  <replace sel="/factions/faction[@id='loanshark']/relations/relation[@faction='yaki']/@relation" silent="true">0</replace>
+  <replace sel="/factions/faction[@id='scaleplate']/relations/relation[@faction='loanshark']/@relation" silent="true">0</replace>
+  <replace sel="/factions/faction[@id='loanshark']/relations/relation[@faction='scaleplate']/@relation" silent="true">0</replace>
+  <replace sel="/factions/faction[@id='fallensplit']/relations/relation[@faction='loanshark']/@relation" silent="true">0</replace>
+  <replace sel="/factions/faction[@id='loanshark']/relations/relation[@faction='fallensplit']/@relation" silent="true">0</replace>
+</diff>
