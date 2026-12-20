@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <replace sel="//cue[@name='EventVassalSectorChangeListener']/actions/do_if[signal_cue_instantly[@cue='EventVassalConquestRoll']]/@value" silent="true">$LocOldOwner and $LocNewOwner and ($LocOldOwner != $LocNewOwner) and ($LocOldOwner != faction.ownerless) and ($LocNewOwner != faction.ownerless)</replace>
+
+  <add sel="//library[@name='Library_VassalCreate']/actions/do_if[contains(@value, '.isdiplomacyexcluded.')]" pos="before" silent="true">
+    <do_if value="(not $LocAbortCreate) and (($LocVassal == faction.ownerless) or ($LocSuzerain == faction.ownerless))">
+      <set_value name="$LocAbortCreate" exact="true"/>
+    </do_if>
+  </add>
+
+  <replace sel="//cue[@name='EventVassalCheckExits']//do_if[append_to_list[@name='$LocSuccPool']]/@value" silent="true">($LocSuccCand != faction.ownerless) and ($LocSuccCandSec.count gt 0)</replace>
+
+  <add sel="//library[@name='Library_VassalRelease']" pos="before" silent="true">
+    <library name="Compubacter_ClearUnclaimedVassalage">
+      <actions>
+        <do_if value="@$DUDVT.$DUVassalTable">
+          <do_for_each name="$CompubacterVassal" in="$DUDVT.$DUVassalTable.keys.list">
+            <do_if value="($CompubacterVassal == faction.ownerless) or (@$DUDVT.$DUVassalTable.{$CompubacterVassal}.$Suzerain == faction.ownerless)">
+              <!-- Repair the relationship's bookkeeping without running release events or changing asset ownership. -->
+              <set_faction_relation_locked faction="$CompubacterVassal" locked="false"/>
+              <do_if value="@$DUDVT.$DUVassalLockLedger">
+                <remove_from_list name="$DUDVT.$DUVassalLockLedger" exact="$CompubacterVassal" multiple="true"/>
+              </do_if>
+              <set_faction_police faction="$CompubacterVassal" policefaction="if @$DUDVT.$DUVassalTable.{$CompubacterVassal}.$OriginalPolice then $DUDVT.$DUVassalTable.{$CompubacterVassal}.$OriginalPolice else $CompubacterVassal"/>
+              <remove_value name="$DUDVT.$DUVassalTable.{$CompubacterVassal}"/>
+            </do_if>
+          </do_for_each>
+          <remove_value name="$CompubacterVassal"/>
+        </do_if>
+      </actions>
+    </library>
+  </add>
+
+  <add sel="//cue[@name='EventVassalTableSanitize']/actions/debug_text[1]" pos="before" silent="true">
+    <include_actions ref="Compubacter_ClearUnclaimedVassalage"/>
+  </add>
+  <add sel="//cue[@name='EventVassalReconcilePoliceOnLoad']/actions/do_for_each[@name='$LocRecV']" pos="before" silent="true">
+    <include_actions ref="Compubacter_ClearUnclaimedVassalage"/>
+  </add>
+</diff>

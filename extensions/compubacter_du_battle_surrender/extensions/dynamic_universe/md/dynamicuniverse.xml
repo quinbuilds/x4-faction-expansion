@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <add sel="/mdscript/cues/cue[@name='Init']/cues/cue[@name='EventVassalSectorChangeListener']/conditions">
+    <check_value value="not @md.DynamicUniverseBattleSurrender.TrackAssets.$Ready" />
+  </add>
+  <add sel="//library[@name='Library_VassalCreate']//set_value[@name='$LocVCText']" pos="after">
+    <do_if value="@$LocBattleSurrender">
+      <set_value name="$LocVCText" exact="'%s'.[{39146072,1}].[$LocVassal.name, if $LocSuzerain == faction.player then player.name else $LocSuzerain.name]" />
+    </do_if>
+  </add>
+</diff>

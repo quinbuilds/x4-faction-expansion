@@ -1,6 +1,8 @@
 # X4 Faction Expansion Pack
 
-Give five more factions a way to claim territory, let landless factions try to rebuild, and open diplomacy with the Scale Plate Pact in X4: Foundations 9.00. The pack contains two extensions, each with its own toggle in X4’s Extensions menu.
+Give five more factions a way to claim territory, let landless factions try to rebuild, and open diplomacy with the Scale Plate Pact in X4: Foundations 9.00. The pack contains three extensions, each with its own toggle in X4’s Extensions menu.
+
+The [1.1.0 pack ZIP](package/x4-faction-expansion-pack-1.1.0.zip) is available here. The mod is also listed on [Nexus Mods](https://www.nexusmods.com/x4foundations/mods/2682).
 
 ## More Faction Sector Claims
 
@@ -12,22 +14,32 @@ Give five more factions a way to claim territory, let landless factions try to r
 
 **Pirate relations.** The pack changes the affected hostile defaults among Duke’s Buccaneers, the Yaki, the Scale Plate Pact, Fallen Families, and Vigour Syndicate to neutral. It preserves the existing friendship between the Pact and Fallen Families. Vigour Syndicate is included when Tides of Avarice is active. In an existing save, the one-time update applies only to the affected pairs still at their original hostile defaults in both directions, subject to diplomacy locks.
 
+## Dynamic Universe compatibility
+
+The core extension excludes Unclaimed from both sides of vassalage. Sector transfers involving Unclaimed skip conquest surrender rolls, and Unclaimed cannot inherit vassals. When you load an existing save, the extension removes any vassal record involving Unclaimed, clears the affected vassal's diplomacy lock, and restores its police authority. Valid vassal relationships and asset ownership are preserved. This protection also works with both optional add-ons disabled.
+
 ## Optional Dynamic Universe preset
 
 The extension appears in-game as **VRO Politics Pack Defaults** and defaults to off. Enable it if you want new games to start with Dynamic War, Dynamic News, Galactic Politics, notifications, and logbook entries enabled. The preset limits news to known factions and defaults debug output to off. You can still change those settings through Dynamic Universe’s mod menu. Install [Dynamic Universe](https://github.com/IllustrisJack/dynamic-universe) separately to use the preset. The preset works independently of VRO.
 
+## Optional Dynamic Universe: Battle Surrender
+
+With Galactic Politics enabled, losing a defense platform, HQ, wharf, shipyard, or L/XL warship can trigger a surrender roll. An eligible attacker at war with the defender gets credit for the kill. The defender must still own territory. The roll uses Dynamic Universe’s **Conquest Vassalize Chance**, remaining territory, and the tracked war score when available. There is a five-minute cooldown per defending faction.
+
+While Battle Surrender is active, these losses trigger conquest surrender rolls in place of sector ownership changes. The extension requires Dynamic Universe 1.04 or later and works independently of the optional preset. It is enabled by default when installed.
+
 ## Requirements and installation
 
 1. Use X4: Foundations **9.00** with **Split Vendetta** and **Cradle of Humanity**. Tides of Avarice is optional. More Faction Sector Claims requires no other mods.
-2. With X4 closed, extract `compubacter_more_faction_sector_claims` from the pack ZIP into `X4 Foundations/extensions`. Extract `compubacter_vro_politics_defaults` as well if you want the Dynamic Universe preset. Keep one copy of each extension.
-3. Start X4 and set the two toggles independently in **Extensions**. Profiles that already used either extension may remember a previous toggle setting.
+2. With X4 closed, extract `compubacter_more_faction_sector_claims` from the pack ZIP into `X4 Foundations/extensions`. Install Dynamic Universe separately if you want either add-on. Extract `compubacter_vro_politics_defaults` for the preset or `compubacter_du_battle_surrender` for battle-based surrender. Keep one copy of each extension.
+3. Start X4 and set the toggles independently in **Extensions**. Existing profiles may remember earlier toggle settings.
 
 ## Compatibility and troubleshooting
 
 - Mods that replace the same faction tags may need a compatibility patch. Making more factions eligible to claim territory can also change which factions are considered by Dynamic Universe’s Galactic Politics system.
 - Recycle Ships and Stations can handle station sales separately. Its supported buyers and reputation rules still determine which stations you can sell to a faction.
 - For recovery diagnostics, launch X4 with `-scriptlogfiles`. The most recent review is written to `logs/faction-sector-claims/latest-review.log` in your X4 profile.
-- The XML was checked against X4 9.00. Recovery construction, station transfers, and the combined Dynamic Universe setup have yet to be verified in a campaign.
+- The XML was checked against X4 9.00. Recovery construction, station transfers, and the combined Dynamic Universe setup have yet to be verified in a campaign. The Battle Surrender patch targets were checked against Dynamic Universe 1.04. Newly spawned assets can take up to 45 seconds to enter tracking.
 
 ## Credits and disclosure
 

@@ -1,4 +1,4 @@
-More Faction Sector Claims 1.5.0
+More Faction Sector Claims 1.5.1
 
 Lets Alliance of the Word, Fallen Families, Ministry of Finance,
 Scale Plate Pact, and Yaki claim sectors through stations with an
@@ -6,7 +6,9 @@ Administration Centre or another qualifying claim module.
 
 Requirements and installation
 This is a standalone extension for X4: Foundations 9.00 with Split Vendetta
-and Cradle of Humanity. It has no other mod dependencies.
+and Cradle of Humanity. Dynamic Universe is optional. When installed,
+the extension prevents Unclaimed from becoming a vassal or overlord
+and clears such records when an existing save is loaded.
 With X4 closed, extract compubacter_more_faction_sector_claims into your
 X4 Foundations/extensions folder. Replace the previous version if already
 installed. If you have the earlier local Yaki Sector Claims extension,
