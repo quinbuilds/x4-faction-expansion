@@ -2,9 +2,9 @@
 
 Give five more factions a way to claim territory, let landless factions try to rebuild, and open diplomacy with the Scale Plate Pact in X4: Foundations 9.00. The pack contains five extensions, each with its own toggle in X4’s Extensions menu.
 
-The [1.3.1 pack ZIP](package/x4-faction-expansion-pack-1.3.1.zip) is available here. The mod is also listed on [Nexus Mods](https://www.nexusmods.com/x4foundations/mods/2682).
+The [1.3.2 pack ZIP](package/x4-faction-expansion-pack-1.3.2.zip) is available here. The mod is also listed on [Nexus Mods](https://www.nexusmods.com/x4foundations/mods/2682).
 
-Version 1.3.1 delays the home shipyard and garrison review loops until game time advances, including after every reset. It also fixes Scale Plate ship job selectors so X4 applies each change to a single job.
+Version 1.3.2 corrects two expressions rejected by X4 while loading a new universe. Version 1.3.1 delays the home shipyard and garrison review loops until game time advances, including after every reset. It also fixes Scale Plate ship job selectors so X4 applies each change to a single job.
 
 ## More Faction Sector Claims
 

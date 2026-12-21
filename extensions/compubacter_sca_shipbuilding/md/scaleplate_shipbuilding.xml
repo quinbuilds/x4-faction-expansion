@@ -65,7 +65,7 @@
           <set_value name="$NeedClaim" exact="not $Claim"/>
         </do_if>
 
-        <do_if value="@$Project.$QueuedAt?">
+        <do_if value="$Project.$QueuedAt?">
           <do_if value="@$Project.$Station.exists and $Project.$Station.trueowner == $Faction">
             <run_actions ref="Missing_Bays" result="$PendingBays">
               <param name="Station" value="$Project.$Station"/>

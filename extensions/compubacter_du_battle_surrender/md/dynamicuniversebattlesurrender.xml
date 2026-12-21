@@ -27,7 +27,7 @@
             <check_value value="@md.$DUDynamicVarTable.$DUVassalEnable" />
             <check_value value="player.age gt 5min" />
             <check_value value="not event.param3" />
-            <check_value value="@event.object.trueowner? and @event.param.trueowner?" />
+            <check_value value="@event.object.trueowner and @event.param.trueowner" />
           </conditions>
           <actions>
             <set_value name="$DUDVT" exact="md.$DUDynamicVarTable" />
