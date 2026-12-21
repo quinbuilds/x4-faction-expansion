@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content id="compubacter_sca_shipbuilding" name="Scale Plate Shipbuilding" version="100" author="compubacter" save="0" enabled="1" sync="false" description="Builds Scale Plate replacements at real shipyards and gives the Pact a shipbuilding base at The Cove.">
+  <dependency version="900"/>
+  <dependency id="compubacter_more_faction_sector_claims" optional="false"/>
+  <dependency id="ego_dlc_pirate" optional="true"/>
+  <dependency id="ws_1696862840" optional="true"/>
+  <dependency id="ws_3736474056" optional="true"/>
+  <dependency id="re_expansion_pirate" optional="true"/>
+</content>

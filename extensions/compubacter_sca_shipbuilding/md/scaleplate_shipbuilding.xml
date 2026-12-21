@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="Compubacter_Scale_Plate_Shipbuilding">
+  <cues>
+    <cue name="Provision_The_Cove" checkinterval="5min">
+      <conditions>
+        <check_value value="not @md.$CompubacterCoveProvisioned"/>
+      </conditions>
+      <actions>
+        <find_sector name="$Cove" macro="macro.cluster_42_sector002_macro" space="player.galaxy"/>
+        <do_if value="$Cove and ($Cove.owner == faction.ownerless or $Cove.owner == faction.scaleplate) and not $Cove.iscontested">
+          <find_station name="$ExistingClaim" space="$Cove" canclaimownership="true" checkoperational="true">
+            <match owner="faction.scaleplate" negate="true"/>
+          </find_station>
+          <do_if value="not $ExistingClaim">
+            <find_station_by_true_owner name="$Shipyard" faction="faction.scaleplate" space="$Cove" checkoperational="true">
+              <match_content min="1"><match macro="macro.buildmodule_gen_ships_xl_macro"/></match_content>
+            </find_station_by_true_owner>
+            <find_station_by_true_owner name="$Wharf" faction="faction.scaleplate" space="$Cove" checkoperational="true">
+              <match_content min="1"><match macro="macro.buildmodule_gen_ships_m_dockarea_01_macro"/></match_content>
+            </find_station_by_true_owner>
+            <do_if value="not $Shipyard">
+              <create_station name="$Shipyard" owner="faction.scaleplate" macro="macro.station_gen_factory_base_01_macro" constructionplan="'tel_shipyard'" sector="$Cove" state="componentstate.operational">
+                <safepos x="-35km" z="22km" radius="12km" includeplotbox="true"/>
+              </create_station>
+            </do_if>
+            <do_if value="not $Wharf">
+              <create_station name="$Wharf" owner="faction.scaleplate" macro="macro.station_gen_factory_base_01_macro" constructionplan="'tel_wharf'" sector="$Cove" state="componentstate.operational">
+                <safepos x="35km" z="22km" radius="12km" includeplotbox="true"/>
+              </create_station>
+            </do_if>
+            <do_if value="$Shipyard and $Wharf">
+              <set_value name="md.$CompubacterCoveProvisioned" exact="true"/>
+              <debug_to_file name="'shipbuilding.log'" directory="'faction-expansion'" text="'SCA|provisioned|%1|%2|%3'.[player.age, $Shipyard.idcode, $Wharf.idcode]"/>
+            </do_if>
+          </do_if>
+        </do_if>
+        <do_if value="not @md.$CompubacterCoveProvisioned">
+          <reset_cue cue="this"/>
+        </do_if>
+      </actions>
+    </cue>
+  </cues>
+</mdscript>

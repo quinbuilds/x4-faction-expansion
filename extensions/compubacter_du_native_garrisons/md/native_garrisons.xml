@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="Compubacter_Native_Garrisons">
+  <cues>
+    <cue name="Review" checkinterval="5min">
+      <conditions><check_value value="true"/></conditions>
+      <actions>
+        <do_if value="not md.$CompubacterNativeGarrisonSectors?">
+          <set_value name="md.$CompubacterNativeGarrisonSectors" exact="table[]"/>
+        </do_if>
+        <set_value name="$Sectors" exact="md.$CompubacterNativeGarrisonSectors"/>
+        <set_value name="$Politics" exact="@md.$DUDynamicVarTable"/>
+        <set_value name="$Wanted" exact="table[]"/>
+        <do_if value="@$Politics.$DUVassalEnable and @$Politics.$DUVassalGarrisonEnable and @$Politics.$DUVassalTable">
+          <do_for_each name="$Vassal" in="$Politics.$DUVassalTable.keys.list">
+            <set_value name="$Overlord" exact="@$Politics.$DUVassalTable.{$Vassal}.$Suzerain"/>
+            <do_if value="not $Overlord or $Overlord == faction.ownerless or $Overlord == faction.player or $Overlord == $Vassal or $Vassal == faction.ownerless or not $Overlord.isactive or not $Vassal.isactive or $Overlord.hasrelation.enemy.{$Vassal}">
+              <continue/>
+            </do_if>
+            <find_sector name="$Owned" space="player.galaxy" owner="$Vassal" multiple="true"/>
+            <find_station name="$Headquarters" space="player.galaxy" owner="$Vassal" factionheadquarters="true" checkoperational="true"/>
+            <!-- Keep the same sectors when possible, so random find order cannot churn live goals. -->
+            <set_value name="$Ordered" exact="[]"/>
+            <do_if value="$Headquarters and $Owned.indexof.{$Headquarters.sector}">
+              <append_to_list name="$Ordered" exact="$Headquarters.sector"/>
+            </do_if>
+            <do_for_each name="$Sector" in="$Sectors.keys.list">
+              <do_if value="$Owned.indexof.{$Sector} and not $Ordered.indexof.{$Sector}">
+                <append_to_list name="$Ordered" exact="$Sector"/>
+              </do_if>
+            </do_for_each>
+            <do_for_each name="$Sector" in="$Owned">
+              <do_if value="not $Ordered.indexof.{$Sector}">
+                <append_to_list name="$Ordered" exact="$Sector"/>
+              </do_if>
+            </do_for_each>
+            <set_value name="$Limit" exact="[$Politics.$DUVassalGarrisonSectorCount, $Ordered.count].min"/>
+            <do_all exact="$Limit" counter="$Index">
+              <set_value name="$Wanted.{$Ordered.{$Index}}" exact="[$Overlord, $Vassal]"/>
+            </do_all>
+          </do_for_each>
+        </do_if>
+        <do_for_each name="$Sector" in="$Sectors.keys.list">
+          <set_value name="$Entry" exact="$Sectors.{$Sector}"/>
+          <do_if value="not $Wanted.{$Sector}? or $Wanted.{$Sector}.{1} != $Entry.$Faction or $Wanted.{$Sector}.{2} != $Entry.$Vassal">
+            <do_if value="@$Entry.$Parent.exists">
+              <cancel_cue cue="$Entry.$Parent"/>
+            </do_if>
+            <remove_value name="$Sectors.{$Sector}"/>
+          </do_if>
+        </do_for_each>
+        <do_for_each name="$Sector" in="$Wanted.keys.list">
+          <do_if value="not $Sectors.{$Sector}?">
+            <set_value name="$Sectors.{$Sector}" exact="table[$Faction = $Wanted.{$Sector}.{1}, $Vassal = $Wanted.{$Sector}.{2}, $Sector = $Sector, $Next = 0s]"/>
+          </do_if>
+          <set_value name="$Entry" exact="$Sectors.{$Sector}"/>
+          <do_if value="not @$Entry.$Parent.exists and player.age ge $Entry.$Next and (not $Entry.$Attempted? or @$Politics.$DUVassalGarrisonReinforceEnable)">
+            <set_value name="$Entry.$Next" exact="player.age + 30min"/>
+            <signal_cue_instantly cue="Support_Goal" param="$Entry"/>
+          </do_if>
+        </do_for_each>
+        <reset_cue cue="this"/>
+      </actions>
+    </cue>
+
+    <cue name="Support_Goal" instantiate="true" namespace="this">
+      <conditions><event_cue_signalled/></conditions>
+      <actions>
+        <set_value name="$Entry" exact="event.param"/>
+        <set_value name="$Faction" exact="$Entry.$Faction"/>
+        <set_value name="$Sector" exact="$Entry.$Sector"/>
+        <set_value name="$Entry.$Parent" exact="this"/>
+        <set_value name="$Entry.$Attempted" exact="true"/>
+        <find_sector name="$Sources" owner="$Faction" space="player.galaxy" multiple="true"/>
+        <append_to_list name="$Sources" exact="$Sector"/>
+        <find_station name="$Anchor" owner="$Entry.$Vassal" space="$Sector" factionheadquarters="true" checkoperational="true"/>
+        <do_if value="not $Anchor">
+          <find_station name="$Anchor" owner="$Entry.$Vassal" space="$Sector" checkoperational="true"/>
+        </do_if>
+        <do_if value="$Anchor">
+          <create_position name="$Position" object="$Anchor" space="$Sector"/>
+        </do_if>
+        <do_else>
+          <create_position name="$Position" x="0m" y="0m" z="0m" space="$Sector"/>
+        </do_else>
+        <get_threat_score result="$Capital" class="class.ship_l" purpose="purpose.fight"/>
+        <get_threat_score result="$Escort" class="class.ship_m" purpose="purpose.fight"/>
+        <set_value name="$Strength" exact="$Capital + 2 * $Escort"/>
+        <set_value name="$TryUntil" exact="player.age + 2h"/>
+        <set_value name="$EndAt" exact="player.age + 3h"/>
+        <set_value name="$Defence" exact="table[$Sector = $Sector, $Position = $Position, $Range = 35km]"/>
+        <set_value name="$Order" exact="table[
+          $OwnerGoal = namespace, $Descriptor = '$SUBGOAL_DefendArea',
+          $PrepareEndTime = $TryUntil, $DesiredEndTime = $EndAt,
+          $DesiredShipStrength = $Strength, $RequestStrengthAllowance = $Strength,
+          $FindShipSpaces = $Sources, $DefendArea = $Defence, $DebugChance = 0, $DebugChance2 = 0]"/>
+        <debug_to_file name="'garrisons.log'" directory="'faction-expansion'" text="'DU|support|%1|%2|%3|%4'.[player.age, $Faction.id, $Entry.$Vassal.id, $Sector.macro]"/>
+      </actions>
+      <cues>
+        <cue name="Dispatch">
+          <delay exact="1s"/>
+          <actions>
+            <signal_cue_instantly cue="md.FactionSubgoal_DefendArea.Start" param="$Order"/>
+          </actions>
+        </cue>
+        <cue name="Subgoal_Changed" instantiate="true">
+          <conditions><event_cue_signalled cue="Support_Goal"/></conditions>
+          <actions>
+            <do_if value="event.param.{1} == 'add_subgoal'">
+              <set_value name="$Registry" exact="event.param.{2}"/>
+            </do_if>
+            <do_elseif value="event.param.{1} == 'remove_subgoal'">
+              <remove_value name="$Registry"/>
+            </do_elseif>
+          </actions>
+        </cue>
+        <cue name="Window_Complete" checkinterval="5min">
+          <conditions><check_value value="player.age ge $EndAt"/></conditions>
+          <actions>
+            <do_if value="@$Registry.$UpdateSubgoalCue.exists">
+              <signal_cue_instantly cue="$Registry.$UpdateSubgoalCue" param="['cleanup']"/>
+            </do_if>
+            <set_value name="$Entry.$Next" exact="player.age + 15min"/>
+            <remove_value name="$Entry.$Parent"/>
+            <cancel_cue cue="Support_Goal"/>
+          </actions>
+        </cue>
+      </cues>
+    </cue>
+  </cues>
+</mdscript>

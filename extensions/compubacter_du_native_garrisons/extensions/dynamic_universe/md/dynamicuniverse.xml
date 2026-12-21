@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- Native_Garrisons reads the same vassal table and maintains its own native support goals.
+       Return an empty list to these two legacy callers. Other uses of this spawning library remain independent. -->
+  <replace sel="//include_actions[@ref='md.DynamicUniverse.Library_VassalGarrisonSpawn'][preceding-sibling::set_value[@name='$LocGarrLabel'][@exact='$LocVassal.shortname']]">
+    <set_value name="$LocSpawnedShips" exact="[]"/>
+  </replace>
+  <replace sel="//include_actions[@ref='md.DynamicUniverse.Library_VassalGarrisonSpawn'][preceding-sibling::set_value[@name='$LocSpawnSector'][@exact='$LocReinfSector']]">
+    <set_value name="$LocSpawnedShips" exact="[]"/>
+  </replace>
+</diff>

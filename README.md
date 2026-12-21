@@ -1,8 +1,8 @@
 # X4 Faction Expansion Pack
 
-Give five more factions a way to claim territory, let landless factions try to rebuild, and open diplomacy with the Scale Plate Pact in X4: Foundations 9.00. The pack contains three extensions, each with its own toggle in X4’s Extensions menu.
+Give five more factions a way to claim territory, let landless factions try to rebuild, and open diplomacy with the Scale Plate Pact in X4: Foundations 9.00. The pack contains five extensions, each with its own toggle in X4’s Extensions menu.
 
-The [1.1.2 pack ZIP](package/x4-faction-expansion-pack-1.1.2.zip) is available here. The mod is also listed on [Nexus Mods](https://www.nexusmods.com/x4foundations/mods/2682).
+The [1.2.0 pack ZIP](package/x4-faction-expansion-pack-1.2.0.zip) is available here. The mod is also listed on [Nexus Mods](https://www.nexusmods.com/x4foundations/mods/2682).
 
 ## More Faction Sector Claims
 
@@ -32,10 +32,22 @@ With Galactic Politics enabled, losing a defense platform, HQ, wharf, shipyard, 
 
 While Battle Surrender is active, these losses trigger conquest surrender rolls in place of sector ownership changes. The extension requires Dynamic Universe 1.04 or later and works independently of the optional preset. It is enabled by default when installed.
 
+## Optional Scale Plate Shipbuilding
+
+The Pact gets an L/XL shipyard and an S/M wharf in Hewa’s Twin IV: The Cove, next to its home operations. Both use existing Teladi station designs with claim modules. The one-time setup applies to new games and existing saves when The Cove is unclaimed and uncontested or already held by the Pact. Existing claims by another faction block setup. X4’s normal claim rules still determine sector ownership.
+
+Scale Plate ship jobs prefer construction for their initial population and require it for replacements. Their yards need delivered wares. The Scale Plate deep-space scavenger encounter job is disabled. The job patch includes job additions from VRO, Ship Variation Expansion, and Skull and Bones when those extensions load before it. Existing ships and scripted missions keep their existing behavior. The one-time setup does not replace yards after combat losses.
+
+## Optional Dynamic Universe Native Garrisons
+
+The initial vassal garrison and its replacements use X4’s native **Defend Area** subgoal. The overlord can assign eligible existing ships and request other ships through the native shipyard queue. Shortages of suitable ships, building slots or supplies can leave the garrison understrength. Support is reviewed every five game minutes for vassal-owned sectors, beginning with the headquarters sector when it qualifies. The add-on uses Dynamic Universe’s garrison on/off switch and sector limit. The reinforcement switch controls repeat support windows. The native goal manages ships within each window.
+
+The two replaced Dynamic Universe calls target version 1.04. Existing garrison ships remain in the campaign. Rebellion aid, embassy defense and expeditions have separate Dynamic Universe call sites. Faction budgets are unaffected.
+
 ## Requirements and installation
 
 1. Use X4: Foundations **9.00** with **Split Vendetta** and **Cradle of Humanity**. Tides of Avarice is optional. More Faction Sector Claims requires no other mods.
-2. With X4 closed, extract `compubacter_more_faction_sector_claims` from the pack ZIP into `X4 Foundations/extensions`. Install Dynamic Universe separately if you want either add-on. Extract `compubacter_vro_politics_defaults` for the preset or `compubacter_du_battle_surrender` for battle-based surrender. Keep one copy of each extension.
+2. With X4 closed, extract `compubacter_more_faction_sector_claims` from the pack ZIP into `X4 Foundations/extensions`. Extract **Scale Plate Shipbuilding** for the Pact’s yards and build-only replacements. Install Dynamic Universe separately to use **Dynamic Universe Native Garrisons** or either of the existing Dynamic Universe add-ons. Extract `compubacter_vro_politics_defaults` for the preset or `compubacter_du_battle_surrender` for battle-based surrender. Keep one copy of each extension.
 3. Start X4 and set the toggles independently in **Extensions**. Existing profiles may remember earlier toggle settings.
 
 ## Compatibility and troubleshooting
@@ -43,7 +55,7 @@ While Battle Surrender is active, these losses trigger conquest surrender rolls 
 - Mods that replace the same faction tags may need a compatibility patch. Making more factions eligible to claim territory can also change which factions are considered by Dynamic Universe’s Galactic Politics system.
 - Recycle Ships and Stations can handle station sales separately. Its supported buyers and reputation rules still determine which stations you can sell to a faction.
 - For recovery diagnostics, launch X4 with `-scriptlogfiles`. The most recent review is written to `logs/faction-sector-claims/latest-review.log` in your X4 profile.
-- The XML was checked against X4 9.00. Recovery construction, station transfers, and the combined Dynamic Universe setup have yet to be verified in a campaign. The Battle Surrender patch targets were checked against Dynamic Universe 1.04. Newly spawned assets can take up to 45 seconds to enter tracking.
+- The XML was checked against X4 9.00. Recovery construction, station transfers, and the combined Dynamic Universe setup have yet to be verified in a campaign. The Battle Surrender patch targets were checked against Dynamic Universe 1.04. Newly spawned assets can take up to 45 seconds to enter tracking. Native garrison dispatch, shipyard procurement and ownership at The Cove still need a running-game check. The game’s script logging option enables the garrison and shipbuilding traces under logs/faction-expansion.
 
 ## Credits and disclosure
 

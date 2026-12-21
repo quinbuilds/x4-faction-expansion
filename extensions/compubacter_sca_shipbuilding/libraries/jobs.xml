@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- The encounter pool has no conventional shipbuilding job or operating berth. -->
+  <add sel="/jobs/job[@id='scaleplate_scavenger_sm_deepspace'][not(@disabled)]" type="@disabled">true</add>
+  <replace sel="/jobs/job[@id='scaleplate_scavenger_sm_deepspace']/@disabled">true</replace>
+
+  <!-- This runs after the supported job packs have contributed their jobs. -->
+  <replace sel="/jobs/job[category/@faction='scaleplate' or ship/owner/@exact='scaleplate'][not(@disabled='true')]/environment">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <add sel="/jobs/job[category/@faction='scaleplate' or ship/owner/@exact='scaleplate'][not(environment) and not(@disabled='true')]" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </add>
+
+  <!-- The Skull and Bones home patrols must still match the sector after the Pact claims it. -->
+  <replace sel="/jobs/job[starts-with(@id,'sca_042_patrol_')]/location/@faction" silent="true">[teladi, ownerless, khaak, scaleplate]</replace>
+</diff>
