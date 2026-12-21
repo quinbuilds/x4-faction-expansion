@@ -1,43 +1,156 @@
 <?xml version="1.0" encoding="utf-8"?>
-<mdscript name="Compubacter_Scale_Plate_Shipbuilding">
+<mdscript name="Compubacter_Home_Shipyards">
   <cues>
-    <cue name="Provision_The_Cove" checkinterval="5min">
-      <conditions>
-        <check_value value="not @md.$CompubacterCoveProvisioned"/>
-      </conditions>
+    <cue name="Review" checkinterval="5min">
+      <conditions><check_value value="true"/></conditions>
       <actions>
-        <find_sector name="$Cove" macro="macro.cluster_42_sector002_macro" space="player.galaxy"/>
-        <do_if value="$Cove and ($Cove.owner == faction.ownerless or $Cove.owner == faction.scaleplate) and not $Cove.iscontested">
-          <find_station name="$ExistingClaim" space="$Cove" canclaimownership="true" checkoperational="true">
-            <match owner="faction.scaleplate" negate="true"/>
-          </find_station>
-          <do_if value="not $ExistingClaim">
-            <find_station_by_true_owner name="$Shipyard" faction="faction.scaleplate" space="$Cove" checkoperational="true">
-              <match_content min="1"><match macro="macro.buildmodule_gen_ships_xl_macro"/></match_content>
-            </find_station_by_true_owner>
-            <find_station_by_true_owner name="$Wharf" faction="faction.scaleplate" space="$Cove" checkoperational="true">
-              <match_content min="1"><match macro="macro.buildmodule_gen_ships_m_dockarea_01_macro"/></match_content>
-            </find_station_by_true_owner>
-            <do_if value="not $Shipyard">
-              <create_station name="$Shipyard" owner="faction.scaleplate" macro="macro.station_gen_factory_base_01_macro" constructionplan="'tel_shipyard'" sector="$Cove" state="componentstate.operational">
-                <safepos x="-35km" z="22km" radius="12km" includeplotbox="true"/>
-              </create_station>
-            </do_if>
-            <do_if value="not $Wharf">
-              <create_station name="$Wharf" owner="faction.scaleplate" macro="macro.station_gen_factory_base_01_macro" constructionplan="'tel_wharf'" sector="$Cove" state="componentstate.operational">
-                <safepos x="35km" z="22km" radius="12km" includeplotbox="true"/>
-              </create_station>
-            </do_if>
-            <do_if value="$Shipyard and $Wharf">
-              <set_value name="md.$CompubacterCoveProvisioned" exact="true"/>
-              <debug_to_file name="'shipbuilding.log'" directory="'faction-expansion'" text="'SCA|provisioned|%1|%2|%3'.[player.age, $Shipyard.idcode, $Wharf.idcode]"/>
-            </do_if>
-          </do_if>
+        <do_if value="not md.$CompubacterHomeShipyards?">
+          <set_value name="md.$CompubacterHomeShipyards" exact="table[$FallbackAt = player.age + 10min, $Factions = table[]]"/>
         </do_if>
-        <do_if value="not @md.$CompubacterCoveProvisioned">
+        <run_actions ref="Provision">
+          <param name="Faction" value="faction.hatikvah"/>
+          <param name="Home" value="macro.cluster_29_sector001_macro"/>
+          <param name="Name" value="'{1977402,2}'"/>
+        </run_actions>
+        <run_actions ref="Provision">
+          <param name="Faction" value="faction.yaki"/>
+          <param name="Home" value="macro.cluster_112_sector001_macro"/>
+          <param name="Name" value="'{1977402,3}'"/>
+        </run_actions>
+        <run_actions ref="Provision">
+          <param name="Faction" value="faction.scaleplate"/>
+          <param name="Home" value="macro.cluster_42_sector002_macro"/>
+          <param name="Name" value="'{1977402,4}'"/>
+        </run_actions>
+        <set_value name="$Factions" exact="md.$CompubacterHomeShipyards.$Factions"/>
+        <do_if value="not @$Factions.{faction.hatikvah}.$Done or not @$Factions.{faction.yaki}.$Done or not @$Factions.{faction.scaleplate}.$Done">
           <reset_cue cue="this"/>
         </do_if>
       </actions>
     </cue>
+
+    <library name="Provision" purpose="run_actions">
+      <params><param name="Faction"/><param name="Home"/><param name="Name"/></params>
+      <actions>
+        <set_value name="$State" exact="md.$CompubacterHomeShipyards"/>
+        <do_if value="not $Faction.isactive or @$State.$Factions.{$Faction}.$Done">
+          <return/>
+        </do_if>
+        <find_sector name="$Sector" macro="$Home" space="player.galaxy"/>
+        <do_if value="not $Sector">
+          <return/>
+        </do_if>
+        <do_if value="not $State.$Factions.{$Faction}?">
+          <set_value name="$State.$Factions.{$Faction}" exact="table[]"/>
+        </do_if>
+        <set_value name="$Project" exact="$State.$Factions.{$Faction}"/>
+
+        <find_station_by_true_owner name="$Stations" faction="$Faction" space="$Sector" checkoperational="true" multiple="true"/>
+        <set_value name="$Bays" exact="[macro.buildmodule_gen_ships_m_dockarea_01_macro, macro.buildmodule_gen_ships_l_macro, macro.buildmodule_gen_ships_xl_macro]"/>
+        <set_value name="$MissingLocally" exact="[]"/>
+        <do_if value="$Stations.count">
+          <run_actions ref="Missing_Bays" result="$MissingLocally">
+            <param name="Station" value="$Stations"/>
+            <param name="Bays" value="$Bays"/>
+          </run_actions>
+        </do_if>
+        <do_else>
+          <set_value name="$MissingLocally" exact="$Bays.clone"/>
+        </do_else>
+
+        <find_station_by_true_owner name="$HQ" faction="$Faction" space="$Sector" factionheadquarters="true" checkoperational="true"/>
+        <set_value name="$NeedClaim" exact="false"/>
+        <do_if value="$Faction == faction.scaleplate and $Faction.willclaimspace and $Sector.owner == faction.ownerless and not $Sector.iscontested">
+          <find_station name="$Claim" space="$Sector" canclaimownership="true" checkoperational="true"/>
+          <set_value name="$NeedClaim" exact="not $Claim"/>
+        </do_if>
+
+        <do_if value="@$Project.$QueuedAt?">
+          <do_if value="@$Project.$Station.exists and $Project.$Station.trueowner == $Faction">
+            <run_actions ref="Missing_Bays" result="$PendingBays">
+              <param name="Station" value="$Project.$Station"/>
+              <param name="Bays" value="$Bays"/>
+            </run_actions>
+            <do_if value="not $PendingBays.count and not $NeedClaim">
+              <set_value name="$Project.$Done" exact="true"/>
+              <debug_to_file name="'shipbuilding.log'" directory="'faction-expansion'" text="'HOME|ready|%1|%2|%3'.[player.age, $Faction.id, $Project.$Station.idcode]"/>
+              <return/>
+            </do_if>
+            <!-- A queued project may be waiting for real wares. Do not seed a competing yard. -->
+            <find_station_by_true_owner name="$ActiveHQ" faction="$Faction" space="$Sector" factionheadquarters="true" hasbuildingtask="true"/>
+            <do_if value="$ActiveHQ == $Project.$Station or player.age lt $Project.$QueuedAt + 20min">
+              <return/>
+            </do_if>
+          </do_if>
+          <remove_value name="$Project.$QueuedAt"/>
+          <remove_value name="$Project.$Station"/>
+        </do_if>
+
+        <do_if value="$HQ">
+          <run_actions ref="Missing_Bays" result="$MissingOnHQ">
+            <param name="Station" value="$HQ"/>
+            <param name="Bays" value="$Bays"/>
+          </run_actions>
+          <do_if value="not $MissingOnHQ.count and not $NeedClaim">
+            <set_value name="$Project.$Done" exact="true"/>
+            <return/>
+          </do_if>
+          <find_station_by_true_owner name="$IdleHQ" faction="$Faction" space="$Sector" factionheadquarters="true" checkoperational="true" hasfixedconstruction="false" hasbuildingtask="false"/>
+          <do_if value="$IdleHQ == $HQ and @$HQ.buildstorage">
+            <set_value name="$Base" exact="@$HQ.plannedconstruction.sequence"/>
+            <do_if value="$Base and $Base.count">
+              <do_if value="$NeedClaim">
+                <append_to_list name="$MissingOnHQ" exact="macro.defence_tel_claim_01_macro"/>
+              </do_if>
+              <create_construction_sequence station="$HQ" base="$Base" macros="$MissingOnHQ" connectors="[]" timeout="100ms" failsafe="true">
+                <immediate result="$Expanded"/>
+              </create_construction_sequence>
+              <do_if value="$Expanded and $Expanded.count == $Base.count + $MissingOnHQ.count">
+                <add_build_to_expand_station object="$HQ.buildstorage" buildobject="$HQ" constructionplan="$Expanded" result="$BuildID"/>
+                <do_if value="$BuildID">
+                  <set_value name="$Project.$QueuedAt" exact="player.age"/>
+                  <set_value name="$Project.$Station" exact="$HQ"/>
+                  <debug_to_file name="'shipbuilding.log'" directory="'faction-expansion'" text="'HOME|hq_queued|%1|%2|%3'.[player.age, $Faction.id, $HQ.idcode]"/>
+                  <return/>
+                </do_if>
+              </do_if>
+            </do_if>
+          </do_if>
+        </do_if>
+
+        <do_if value="not $MissingLocally.count">
+          <set_value name="$Project.$Done" exact="true"/>
+          <return/>
+        </do_if>
+        <do_if value="player.age lt $State.$FallbackAt">
+          <return/>
+        </do_if>
+        <do_if value="$HQ and not $IdleHQ and player.age lt $State.$FallbackAt + 20min">
+          <return/>
+        </do_if>
+        <set_value name="$Plan" exact="if $NeedClaim then 'compubacter_cove_shipworks' else 'compubacter_home_shipworks'"/>
+        <create_station name="$Yard" owner="$Faction" macro="macro.station_gen_factory_base_01_macro" constructionplan="$Plan" sector="$Sector" state="componentstate.operational" rawname="$Name">
+          <safepos x="25km" y="0km" z="-35km" radius="14km" includeplotbox="true"/>
+        </create_station>
+        <do_if value="$Yard and $Yard.exists">
+          <set_value name="$Project.$Done" exact="true"/>
+          <debug_to_file name="'shipbuilding.log'" directory="'faction-expansion'" text="'HOME|standalone|%1|%2|%3'.[player.age, $Faction.id, $Yard.idcode]"/>
+        </do_if>
+      </actions>
+    </library>
+
+    <library name="Missing_Bays" purpose="run_actions">
+      <params><param name="Station"/><param name="Bays"/></params>
+      <actions>
+        <set_value name="$Missing" exact="[]"/>
+        <do_for_each name="$Bay" in="$Bays">
+          <find_module name="$Module" object="$Station" macro="$Bay" checkoperational="true"/>
+          <do_if value="not $Module">
+            <append_to_list name="$Missing" exact="$Bay"/>
+          </do_if>
+        </do_for_each>
+        <return value="$Missing"/>
+      </actions>
+    </library>
   </cues>
 </mdscript>
