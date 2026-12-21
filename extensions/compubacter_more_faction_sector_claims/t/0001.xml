@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language>
+  <page id="39146073" title="More Faction Sector Claims" descr="Sector grants to vassals">
+    <t id="1">Galactic Politics</t>
+    <t id="2">%s received %s and gained %s happiness.</t>
+  </page>
+</language>

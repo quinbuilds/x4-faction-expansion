@@ -1,6 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <diff>
+  <replace sel="/mdscript/cues/cue[@name='Init']/actions/set_value[@name='$DUDVT.$DUVassalDefaultTributePct']/@exact" silent="true">3.0</replace>
+  <add sel="/mdscript/cues/cue[@name='Init']/actions/set_value[@name='$DUDVT.$DUVassalDefaultTributePct']" pos="after" silent="true">
+    <set_value name="$DUDVT.$CompubacterNeutralTributeDefaultApplied" exact="true"/>
+  </add>
+  <replace sel="//library[@name='LibraryCheckVassalVariables']/actions/do_if/set_value[@name='$DUDVT.$DUVassalDefaultTributePct']/@exact" silent="true">3.0</replace>
+  <add sel="//cue[@name='VerifyVariablesExist']" pos="after" silent="true">
+    <cue name="Compubacter_UpdateDefaultTribute" instantiate="true">
+      <conditions>
+        <event_game_loaded/>
+      </conditions>
+      <actions>
+        <do_if value="@md.$DUDynamicVarTable and not @md.$DUDynamicVarTable.$CompubacterNeutralTributeDefaultApplied">
+          <do_if value="@md.$DUDynamicVarTable.$DUVassalDefaultTributePct == 5.0">
+            <set_value name="md.$DUDynamicVarTable.$DUVassalDefaultTributePct" exact="3.0"/>
+          </do_if>
+          <set_value name="md.$DUDynamicVarTable.$CompubacterNeutralTributeDefaultApplied" exact="true"/>
+        </do_if>
+      </actions>
+    </cue>
+  </add>
+
   <replace sel="//cue[@name='EventVassalSectorChangeListener']/actions/do_if[signal_cue_instantly[@cue='EventVassalConquestRoll']]/@value" silent="true">$LocOldOwner and $LocNewOwner and ($LocOldOwner != $LocNewOwner) and ($LocOldOwner != faction.ownerless) and ($LocNewOwner != faction.ownerless)</replace>
+
+  <add sel="//cue[@name='EventVassalSectorChangeListener']" pos="after" silent="true">
+    <cue name="Compubacter_VassalSectorGrant" instantiate="true" namespace="this">
+      <conditions>
+        <event_object_changed_owner group="md.$DUDNTable.$DUDynamicNewsAllSectors"/>
+        <check_value value="@md.$DUDynamicVarTable.$DUVassalEnable"/>
+      </conditions>
+      <actions>
+        <set_value name="$DUDVT" exact="md.$DUDynamicVarTable"/>
+        <set_value name="$LocVassal" exact="event.param"/>
+        <set_value name="$Grantor" exact="event.param2"/>
+        <do_if value="$Grantor and $LocVassal and ($Grantor != $LocVassal) and ($Grantor != faction.ownerless) and ($LocVassal != faction.ownerless) and (@$DUDVT.$DUVassalTable.{$LocVassal}.$Suzerain == $Grantor)">
+          <set_value name="$Sector" exact="event.object"/>
+          <set_value name="$PreviousHappiness" exact="$DUDVT.$DUVassalTable.{$LocVassal}.$Happiness"/>
+          <set_value name="$Bonus" exact="15.0"/>
+          <do_if value="@$LocVassal.headquarters.sector == $Sector">
+            <set_value name="$Bonus" exact="35.0"/>
+          </do_if>
+          <do_else>
+            <!-- The contest can already be resolved when the owner-change event fires. Check the claim station itself. -->
+            <find_station name="$ClaimStation" space="$Sector" owner="$LocVassal" canclaimownership="true"/>
+            <do_if value="$ClaimStation">
+              <set_value name="$Bonus" exact="25.0"/>
+            </do_if>
+          </do_else>
+          <set_value name="$LocHappiness" exact="$PreviousHappiness + $Bonus"/>
+          <include_actions ref="md.DynamicUniverse.Library_VassalSetHappiness"/>
+          <set_value name="$Gain" exact="$DUDVT.$DUVassalTable.{$LocVassal}.$Happiness - $PreviousHappiness"/>
+          <do_if value="($Grantor == faction.player) and ($Gain gt 0)">
+            <write_to_logbook category="news" title="{39146073,1}" faction="$LocVassal" text="'%s'.[{39146073,2}].[$LocVassal.name, $Sector.name, $Gain.formatted.{'%.1f'}]"/>
+          </do_if>
+        </do_if>
+      </actions>
+    </cue>
+  </add>
 
   <add sel="//library[@name='Library_VassalCreate']/actions/do_if[contains(@value, '.isdiplomacyexcluded.')]" pos="before" silent="true">
     <do_if value="(not $LocAbortCreate) and (($LocVassal == faction.ownerless) or ($LocSuzerain == faction.ownerless))">
