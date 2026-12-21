@@ -2,7 +2,7 @@
 
 Give five more factions a way to claim territory, let landless factions try to rebuild, and open diplomacy with the Scale Plate Pact in X4: Foundations 9.00. The pack contains three extensions, each with its own toggle in X4’s Extensions menu.
 
-The [1.1.0 pack ZIP](package/x4-faction-expansion-pack-1.1.0.zip) is available here. The mod is also listed on [Nexus Mods](https://www.nexusmods.com/x4foundations/mods/2682).
+The [1.1.2 pack ZIP](package/x4-faction-expansion-pack-1.1.2.zip) is available here. The mod is also listed on [Nexus Mods](https://www.nexusmods.com/x4foundations/mods/2682).
 
 ## More Faction Sector Claims
 
@@ -17,6 +17,10 @@ The [1.1.0 pack ZIP](package/x4-faction-expansion-pack-1.1.0.zip) is available h
 ## Dynamic Universe compatibility
 
 The core extension excludes Unclaimed from both sides of vassalage. Sector transfers involving Unclaimed skip conquest surrender rolls, and Unclaimed cannot inherit vassals. When you load an existing save, the extension removes any vassal record involving Unclaimed, clears the affected vassal's diplomacy lock, and restores its police authority. Valid vassal relationships and asset ownership are preserved. This protection also works with both optional add-ons disabled.
+
+With vassalage enabled, a sector that passes directly from an overlord to its vassal grants **15 happiness**, **25** if the vassal has a claim station in the sector, or **35** if the sector contains its headquarters. The highest applicable bonus is used, up to 100 happiness. The logbook records the gain when you grant a sector. This works with either conquest surrender system.
+
+New vassals default to **3% tribute**, which has no direct effect on happiness. When you first load an existing save, a global default of 5% changes to 3%. Other global defaults and the rates already assigned to individual vassals are preserved. You can still change **Default Tribute %** in Galactic Politics.
 
 ## Optional Dynamic Universe preset
 
