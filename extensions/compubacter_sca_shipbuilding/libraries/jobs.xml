@@ -1,17 +1,141 @@
 <?xml version="1.0" encoding="utf-8"?>
 <diff>
-  <!-- The encounter pool has no conventional shipbuilding job or operating berth. -->
-  <add sel="/jobs/job[@id='scaleplate_scavenger_sm_deepspace'][not(@disabled)]" type="@disabled">true</add>
-  <replace sel="/jobs/job[@id='scaleplate_scavenger_sm_deepspace']/@disabled">true</replace>
-
-  <!-- This runs after the supported job packs have contributed their jobs. -->
-  <replace sel="/jobs/job[category/@faction='scaleplate' or ship/owner/@exact='scaleplate'][not(@disabled='true')]/environment">
+  <add sel="/jobs/job[@id='scaleplate_scavenger_sm_deepspace'][not(@disabled)]" type="@disabled" silent="true">true</add>
+  <replace sel="/jobs/job[@id='scaleplate_scavenger_sm_deepspace']/@disabled" silent="true">true</replace>
+  <!-- Each selector matches one job. Optional ship pack jobs can be absent. -->
+  <replace sel="/jobs/job[@id='sca_042_patrol_galleon'][not(@disabled='true')]/environment" silent="true">
     <environment buildatshipyard="true" preferbuilding="true"/>
   </replace>
-  <add sel="/jobs/job[category/@faction='scaleplate' or ship/owner/@exact='scaleplate'][not(environment) and not(@disabled='true')]" silent="true">
+  <replace sel="/jobs/job[@id='sca_042_patrol_galleon']/location/@faction" silent="true">[teladi, ownerless, khaak, scaleplate]</replace>
+  <replace sel="/jobs/job[@id='sca_042_patrol_large'][not(@disabled='true')]/environment" silent="true">
     <environment buildatshipyard="true" preferbuilding="true"/>
-  </add>
-
-  <!-- The Skull and Bones home patrols must still match the sector after the Pact claims it. -->
-  <replace sel="/jobs/job[starts-with(@id,'sca_042_patrol_')]/location/@faction" silent="true">[teladi, ownerless, khaak, scaleplate]</replace>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_042_patrol_large']/location/@faction" silent="true">[teladi, ownerless, khaak, scaleplate]</replace>
+  <replace sel="/jobs/job[@id='sca_042_patrol_medium'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_042_patrol_medium']/location/@faction" silent="true">[teladi, ownerless, khaak, scaleplate]</replace>
+  <replace sel="/jobs/job[@id='sca_044_patrol_large'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_044_patrol_medium'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_REM42_patrol_large'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_REM42_patrol_medium'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_REM51_patrol_large'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_REM51_patrol_medium'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_REM52_patrol_galleon'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_REM52_patrol_large'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_REM52_patrol_medium'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_REM58_patrol_large'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_REM58_patrol_medium'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_escort_fighters'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_escort_galleon_fighters'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_escort_galleon_large'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_escort_large'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_escort_medium'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='sca_plunder_galleon'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_fighter_escort_s'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_fighter_escort_s_anarchy'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_mixed_trader_l'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_mixed_trader_m'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_patrol_l_cluster_anarchy_aggresive'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_patrol_l_cluster_anarchy_port'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_patrol_m_cluster_anarchy_aggresive'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_patrol_s_cluster_anarchy_aggresive'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_plunderer_baku_cluster'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_plunderer_escort_l'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_plunderer_hatram_cluster'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_plunderer_heavydestroyer_basilisk_cluster'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_plunderer_heavyfrigate_manticore_cluster'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_plunderer_l_cluster'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_plunderer_l_cluster_reduced'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_plunderer_l_inca'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_plunderer_m_cluster'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_plunderer_sokrota_plunderer_cluster'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_scavenger_m_cluster'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_scavenger_m_cluster_anarchy'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_smuggler_baku'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_smuggler_s'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_staticdefense_engineer_m'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
+  <replace sel="/jobs/job[@id='scaleplate_staticdefense_minelayer_s'][not(@disabled='true')]/environment" silent="true">
+    <environment buildatshipyard="true" preferbuilding="true"/>
+  </replace>
 </diff>

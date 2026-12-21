@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <mdscript name="Compubacter_Native_Garrisons">
   <cues>
-    <cue name="Review" checkinterval="5min">
+    <cue name="Review" checkinterval="5min" checktime="player.age + 5min">
       <conditions><check_value value="true"/></conditions>
       <actions>
         <do_if value="not md.$CompubacterNativeGarrisonSectors?">

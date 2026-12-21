@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<content id="compubacter_du_native_garrisons" name="Dynamic Universe Native Garrisons" version="100" author="compubacter" save="0" enabled="1" sync="false" description="Uses native defence support for vassal garrisons and their reinforcements.">
+<content id="compubacter_du_native_garrisons" name="Dynamic Universe Native Garrisons" version="101" author="compubacter" save="0" enabled="1" sync="false" description="Uses native defence support for vassal garrisons and their reinforcements.">
   <dependency version="900"/>
   <dependency id="ws_3742075036" version="104" optional="false"/>
 </content>
