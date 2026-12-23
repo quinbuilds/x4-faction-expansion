@@ -1,50 +1,42 @@
-<?xml version="1.0" encoding="utf-8"?>
-<mdscript name="DynamicUniverseBattleSurrender" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+<?xml version='1.0' encoding='UTF-8'?>
+<mdscript xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="DynamicUniverseBattleSurrender" xsi:noNamespaceSchemaLocation="md.xsd">
   <cues>
     <cue name="TrackAssets">
-      <delay exact="5s" />
+      <delay exact="5s"/>
       <actions>
-        <create_group groupname="$Stations" />
-        <create_group groupname="$CapitalShips" />
-        <set_value name="$LastRoll" exact="table[]" />
-        <include_actions ref="RefreshTargets" />
-        <set_value name="$Ready" exact="true" />
+        <create_group groupname="$Stations"/>
+        <create_group groupname="$CapitalShips"/>
+        <set_value name="$LastRoll" exact="table[]"/>
+        <include_actions ref="RefreshTargets"/>
+        <set_value name="$Ready" exact="true"/>
       </actions>
       <cues>
         <cue name="RefreshTrackedAssets">
-          <delay exact="45s" />
+          <delay exact="45s"/>
           <actions>
-            <include_actions ref="RefreshTargets" />
-            <reset_cue cue="this" />
+            <include_actions ref="RefreshTargets"/>
+            <reset_cue cue="this"/>
           </actions>
         </cue>
         <cue name="StrategicAssetDestroyed" instantiate="true" namespace="this">
           <conditions>
             <check_any>
-              <event_object_destroyed group="md.DynamicUniverseBattleSurrender.TrackAssets.$Stations" />
-              <event_object_destroyed group="md.DynamicUniverseBattleSurrender.TrackAssets.$CapitalShips" />
+              <event_object_destroyed group="md.DynamicUniverseBattleSurrender.TrackAssets.$Stations"/>
+              <event_object_destroyed group="md.DynamicUniverseBattleSurrender.TrackAssets.$CapitalShips"/>
             </check_any>
-            <check_value value="@md.$DUDynamicVarTable.$DUVassalEnable" />
-            <check_value value="player.age gt 5min" />
-            <check_value value="not event.param3" />
-            <check_value value="@event.object.trueowner and @event.param.trueowner" />
+            <check_value value="@md.$DUDynamicVarTable.$DUVassalEnable"/>
+            <check_value value="player.age gt 5min"/>
+            <check_value value="not event.param3"/>
+            <check_value value="@event.object.trueowner and @event.param.trueowner"/>
           </conditions>
           <actions>
-            <set_value name="$DUDVT" exact="md.$DUDynamicVarTable" />
-            <set_value name="$LocVassal" exact="event.object.trueowner" />
-            <set_value name="$LocSuzerain" exact="event.param.trueowner" />
-            <do_if value="($LocVassal != faction.ownerless) and ($LocVassal != faction.player) and ($LocSuzerain != faction.ownerless) and ($LocVassal != $LocSuzerain)
-              and ($LocVassal.relationto.{$LocSuzerain} le -0.1) and ($LocSuzerain.relationto.{$LocVassal} le -0.1)
-              and (not $LocSuzerain.isdiplomacyexcluded.{$LocVassal})
-              and (not $DUDVT.$DUDynamicWarDisabledFactions.indexof.{$LocVassal}) and (not $DUDVT.$DUDynamicWarDisabledFactions.indexof.{$LocSuzerain})
-              and (not $DUDVT.$DUDynamicWarPermaExcludedFactions.indexof.{$LocVassal}) and (not $DUDVT.$DUDynamicWarPermaExcludedFactions.indexof.{$LocSuzerain})
-              and (not $DUDVT.$DUVassalTable.{$LocVassal}?)
-              and ((not $DUDVT.$DUVassalTable.{$LocSuzerain}?) or ($DUDVT.$DUVassalTable.{$LocSuzerain}.$Suzerain != $LocVassal))
-              and ((not $DUDVT.$DURebellionLog.{$LocVassal}?) or (player.age gt $DUDVT.$DURebellionLog.{$LocVassal}.$CooldownUntil))
-              and ($DUDVT.$DUVassalConquestChance gt 0)">
-              <set_value name="$LastRoll" exact="md.DynamicUniverseBattleSurrender.TrackAssets.$LastRoll" />
+            <set_value name="$DUDVT" exact="md.$DUDynamicVarTable"/>
+            <set_value name="$LocVassal" exact="event.object.trueowner"/>
+            <set_value name="$LocSuzerain" exact="event.param.trueowner"/>
+            <do_if value="($LocVassal != faction.ownerless) and ($LocVassal != faction.player) and ($LocSuzerain != faction.ownerless) and ($LocVassal != $LocSuzerain)               and ($LocVassal.relationto.{$LocSuzerain} le -0.1) and ($LocSuzerain.relationto.{$LocVassal} le -0.1)               and (not $LocSuzerain.isdiplomacyexcluded.{$LocVassal})               and (not $DUDVT.$DUDynamicWarDisabledFactions.indexof.{$LocVassal}) and (not $DUDVT.$DUDynamicWarDisabledFactions.indexof.{$LocSuzerain})               and ((not $DUDVT.$DUDynamicWarPermaExcludedFactions.indexof.{$LocVassal}) or (($LocVassal == faction.court) and (@md.Story_Split.Start.$story_split_court_complete or @md.Story_Split.Start.$story_split_cabal_complete or (((@md.Story_Split.Sink_Effect_Curbs_Stage3_NewPatriarchy.state == cuestate.complete) or (@md.Story_Split.Sink_Effect_Curbs_Stage3_NewPatriarchy.state == cuestate.cancelled)) and ((@md.Story_Split.Ch8_Achievement_Curbs_v2.state == cuestate.complete) or (@md.Story_Split.Ch8_Achievement_Curbs_v2.state == cuestate.cancelled))) or ((@md.Story_Split.Start.$PlayerChose == 'Patriarchy') and ((@md.Story_Split.Sink_Effect_Zyarth_Stage2_TakeOverSectors.state == cuestate.complete) or (@md.Story_Split.Sink_Effect_Zyarth_Stage2_TakeOverSectors.state == cuestate.cancelled)) and ((@md.Story_Split.Ch7_Logbook.state == cuestate.complete) or (@md.Story_Split.Ch7_Logbook.state == cuestate.cancelled)))))) and (not $DUDVT.$DUDynamicWarPermaExcludedFactions.indexof.{$LocSuzerain})               and (not $DUDVT.$DUVassalTable.{$LocVassal}?)               and ((not $DUDVT.$DUVassalTable.{$LocSuzerain}?) or ($DUDVT.$DUVassalTable.{$LocSuzerain}.$Suzerain != $LocVassal))               and ((not $DUDVT.$DURebellionLog.{$LocVassal}?) or (player.age gt $DUDVT.$DURebellionLog.{$LocVassal}.$CooldownUntil))               and ($DUDVT.$DUVassalConquestChance gt 0)">
+              <set_value name="$LastRoll" exact="md.DynamicUniverseBattleSurrender.TrackAssets.$LastRoll"/>
               <do_if value="(not $LastRoll.{$LocVassal}?) or (player.age ge ($LastRoll.{$LocVassal} + 5min))">
-                <include_actions ref="RollForBattleSurrender" />
+                <include_actions ref="RollForBattleSurrender"/>
               </do_if>
             </do_if>
           </actions>
@@ -55,45 +47,45 @@
       <actions>
         <find_station groupname="$Stations" space="player.galaxy" multiple="true" append="false">
           <match_any>
-            <match factionheadquarters="true" />
-            <match shipyard="true" />
-            <match wharf="true" />
-            <match defencestation="true" />
+            <match factionheadquarters="true"/>
+            <match shipyard="true"/>
+            <match wharf="true"/>
+            <match defencestation="true"/>
           </match_any>
         </find_station>
         <find_ship groupname="$CapitalShips" space="player.galaxy" class="[class.ship_l,class.ship_xl]" masstraffic="false" unit="false" multiple="true" append="false">
           <match_any>
-            <match primarypurpose="purpose.fight" />
-            <match primarypurpose="purpose.auxiliary" />
+            <match primarypurpose="purpose.fight"/>
+            <match primarypurpose="purpose.auxiliary"/>
           </match_any>
         </find_ship>
       </actions>
     </library>
     <library name="RollForBattleSurrender">
       <actions>
-        <find_sector name="$RemainingSectors" space="player.galaxy" owner="$LocVassal" multiple="true" />
-        <find_station name="$RemainingHQ" space="player.galaxy" owner="$LocVassal" factionheadquarters="true" checkoperational="true" />
-        <set_value name="$HQLost" exact="($RemainingHQ == null) or ($RemainingHQ == event.object)" />
+        <find_sector name="$RemainingSectors" space="player.galaxy" owner="$LocVassal" multiple="true"/>
+        <find_station name="$RemainingHQ" space="player.galaxy" owner="$LocVassal" factionheadquarters="true" checkoperational="true"/>
+        <set_value name="$HQLost" exact="($RemainingHQ == null) or ($RemainingHQ == event.object)"/>
         <do_if value="($RemainingSectors.count ge 1) and (($RemainingSectors.count le 3) or $HQLost)">
-          <set_value name="$LastRoll.{$LocVassal}" exact="player.age" />
-          <set_value name="$Chance" exact="$DUDVT.$DUVassalConquestChance" />
+          <set_value name="$LastRoll.{$LocVassal}" exact="player.age"/>
+          <set_value name="$Chance" exact="$DUDVT.$DUVassalConquestChance"/>
           <do_if value="$RemainingSectors.count == 1">
-            <set_value name="$Chance" exact="$Chance * 2" />
+            <set_value name="$Chance" exact="$Chance * 2"/>
           </do_if>
           <do_elseif value="$RemainingSectors.count == 2">
-            <set_value name="$Chance" exact="$Chance * 1.5" />
+            <set_value name="$Chance" exact="$Chance * 1.5"/>
           </do_elseif>
           <do_if value="$HQLost">
-            <set_value name="$Chance" exact="25" operation="add" />
+            <set_value name="$Chance" exact="25" operation="add"/>
           </do_if>
-          <include_actions ref="AddBattleScoreBonus" />
-          <set_value name="$Chance" exact="[$Chance, 100].min" />
-          <set_value name="$Roll" min="0" max="99" />
-          <debug_text text="'Battle Surrender: %s lost %s to %s; chance %s, roll %s'.[$LocVassal, event.object, $LocSuzerain, $Chance, $Roll]" filter="scripts" />
+          <include_actions ref="AddBattleScoreBonus"/>
+          <set_value name="$Chance" exact="[$Chance, 100].min"/>
+          <set_value name="$Roll" min="0" max="99"/>
+          <debug_text text="'Battle Surrender: %s lost %s to %s; chance %s, roll %s'.[$LocVassal, event.object, $LocSuzerain, $Chance, $Roll]" filter="scripts"/>
           <do_if value="$Roll lt $Chance">
-            <set_value name="$LocBattleSurrender" exact="true" />
-            <set_value name="$LocSourceTrigger" exact="if $HQLost then 'ConquestHQ' else 'Conquest'" />
-            <include_actions ref="md.DynamicUniverse.Library_VassalCreate" />
+            <set_value name="$LocBattleSurrender" exact="true"/>
+            <set_value name="$LocSourceTrigger" exact="if $HQLost then 'ConquestHQ' else 'Conquest'"/>
+            <include_actions ref="md.DynamicUniverse.Library_VassalCreate"/>
           </do_if>
         </do_if>
       </actions>
@@ -101,22 +93,22 @@
     <library name="AddBattleScoreBonus">
       <actions>
         <!-- Dynamic Universe reports the first faction's signed score for a tracked war. -->
-        <set_value name="$ActiveWar" exact="@md.$DynamicWarTable.{$LocSuzerain}.{$LocVassal}" />
-        <set_value name="$Score" exact="0" />
+        <set_value name="$ActiveWar" exact="@md.$DynamicWarTable.{$LocSuzerain}.{$LocVassal}"/>
+        <set_value name="$Score" exact="0"/>
         <do_if value="$ActiveWar? and $ActiveWar">
-          <set_value name="$WarStart" exact="$ActiveWar.{1}" />
-          <set_value name="$Report" exact="@$DUDVT.$DUDynamicWarResultsTable.{$LocSuzerain}.{$LocVassal}.{$WarStart}" />
+          <set_value name="$WarStart" exact="$ActiveWar.{1}"/>
+          <set_value name="$Report" exact="@$DUDVT.$DUDynamicWarResultsTable.{$LocSuzerain}.{$LocVassal}.{$WarStart}"/>
           <do_if value="$Report? and $Report">
-            <set_value name="$Score" exact="$Report.{1}.{2}" />
+            <set_value name="$Score" exact="$Report.{1}.{2}"/>
           </do_if>
           <do_else>
-            <set_value name="$Report" exact="@$DUDVT.$DUDynamicWarResultsTable.{$LocVassal}.{$LocSuzerain}.{$WarStart}" />
+            <set_value name="$Report" exact="@$DUDVT.$DUDynamicWarResultsTable.{$LocVassal}.{$LocSuzerain}.{$WarStart}"/>
             <do_if value="$Report? and $Report">
-              <set_value name="$Score" exact="$Report.{2}.{2}" />
+              <set_value name="$Score" exact="$Report.{2}.{2}"/>
             </do_if>
           </do_else>
         </do_if>
-        <set_value name="$Chance" exact="[[$Score, 0].max, 15].min" operation="add" />
+        <set_value name="$Chance" exact="[[$Score, 0].max, 15].min" operation="add"/>
       </actions>
     </library>
   </cues>

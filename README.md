@@ -2,9 +2,9 @@
 
 Give five more factions a way to claim territory, let landless factions try to rebuild, and open diplomacy with the Scale Plate Pact in X4: Foundations 9.00. The pack contains six extensions, each with its own toggle in X4’s Extensions menu. Their names begin with **Faction Expansion Pack** so they are easy to identify together.
 
-The [1.4.2 pack ZIP](package/x4-faction-expansion-pack-1.4.2.zip) is available here. The mod is also listed on [Nexus Mods](https://www.nexusmods.com/x4foundations/mods/2682).
+The [1.4.3 pack ZIP](package/x4-faction-expansion-pack-1.4.3.zip) is available here. The mod is also listed on [Nexus Mods](https://www.nexusmods.com/x4foundations/mods/2682).
 
-Version 1.4.2 preserves Dynamic Universe’s relation lock when Scale Plate is a vassal. Version 1.4.1 updates the faction home shipyard designs and migrates the original minimal standalone yards on load. Version 1.4.0 adds the optional Closed Loop Faction Equipment extension and gives the pack extensions a common name prefix. Version 1.3.2 corrects two expressions rejected by X4 while loading a new universe. Version 1.3.1 delays the home shipyard and garrison review loops until game time advances, including after every reset. It also fixes Scale Plate ship job selectors so X4 applies each change to a single job.
+Version 1.4.3 permits Court of Curbs vassalization after either Free Families Conflict ending. Version 1.4.2 preserves Dynamic Universe’s relation lock when Scale Plate is a vassal. Version 1.4.1 updates the faction home shipyard designs and migrates the original minimal standalone yards on load. Version 1.4.0 adds the optional Closed Loop Faction Equipment extension and gives the pack extensions a common name prefix. Version 1.3.2 corrects two expressions rejected by X4 while loading a new universe. Version 1.3.1 delays the home shipyard and garrison review loops until game time advances, including after every reset. It also fixes Scale Plate ship job selectors so X4 applies each change to a single job.
 
 ## Pack extensions
 
@@ -61,6 +61,10 @@ The two replaced Dynamic Universe calls target version 1.04. Existing garrison s
 Adds Closed Loop recipes to 250 faction engines, shields, turrets, and weapons with matching Argon or common equipment recipes in X4 9.00 and VRO 5.02. It copies the counterpart’s recipe and leaves existing Closed Loop recipes and unmatched equipment unchanged, including unique high-powered weapons. The add-on affects orders built using Closed Loop, including NPC orders. Blueprints and production facilities are still required.
 
 This add-on requires VRO 5.02, Tides of Avarice, Split Vendetta, Cradle of Humanity, Kingdom End, and Timelines. It has been checked against the installed data but not yet tested in a running game. See its `recipe-mapping.txt` for the equipment included.
+
+### Court of Curbs after the Split plot
+
+After either Free Families Conflict ending, the Court can be selected as a vassal through Dynamic Universe’s conquest, war exhaustion, random vassalization, and broker paths, and through the optional Battle Surrender add-on. Normal eligibility checks, ignored-faction settings, and X4’s faction-pair diplomacy exclusions still apply. The Court stays excluded from unrelated Dynamic War events. This change has been checked against Dynamic Universe 1.04 and has not been tested in game.
 
 ## Requirements and installation
 
