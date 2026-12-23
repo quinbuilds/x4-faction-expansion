@@ -128,13 +128,48 @@
         <do_if value="$HQ and not $IdleHQ and player.age lt $State.$FallbackAt + 20min">
           <return/>
         </do_if>
-        <set_value name="$Plan" exact="if $NeedClaim then 'compubacter_cove_shipworks' else 'compubacter_home_shipworks'"/>
+        <set_value name="$Plan" exact="if $Faction == faction.yaki then 'compubacter_yaki_dukes_haven' else if $Faction == faction.scaleplate then (if $NeedClaim then 'compubacter_cove_shipworks' else 'compubacter_tel_shipworks') else 'compubacter_home_shipworks'"/>
         <create_station name="$Yard" owner="$Faction" macro="macro.station_gen_factory_base_01_macro" constructionplan="$Plan" sector="$Sector" state="componentstate.operational" rawname="$Name">
           <safepos x="25km" y="0km" z="-35km" radius="14km" includeplotbox="true"/>
         </create_station>
         <do_if value="$Yard and $Yard.exists">
+          <set_build_plot object="$Yard" x="30km" y="20km" z="30km"/>
           <set_value name="$Project.$Done" exact="true"/>
           <debug_to_file name="'shipbuilding.log'" directory="'faction-expansion'" text="'HOME|standalone|%1|%2|%3'.[player.age, $Faction.id, $Yard.idcode]"/>
+        </do_if>
+      </actions>
+    </library>
+
+    <!-- Migrate only the four/five-module standalone yards created by versions 1.2/1.3. -->
+    <cue name="Upgrade_Legacy_Shipworks">
+      <conditions><event_game_loaded/></conditions>
+      <actions>
+        <run_actions ref="Upgrade_Legacy_Station"><param name="Faction" value="faction.hatikvah"/><param name="Home" value="macro.cluster_29_sector001_macro"/><param name="Plan" value="'compubacter_home_shipworks'"/></run_actions>
+        <run_actions ref="Upgrade_Legacy_Station"><param name="Faction" value="faction.yaki"/><param name="Home" value="macro.cluster_112_sector001_macro"/><param name="Plan" value="'compubacter_yaki_dukes_haven'"/></run_actions>
+        <run_actions ref="Upgrade_Legacy_Station"><param name="Faction" value="faction.scaleplate"/><param name="Home" value="macro.cluster_42_sector002_macro"/><param name="Plan" value="'compubacter_tel_shipworks'"/></run_actions>
+      </actions>
+    </cue>
+    <library name="Upgrade_Legacy_Station" purpose="run_actions">
+      <params><param name="Faction"/><param name="Home"/><param name="Plan"/></params>
+      <actions>
+        <find_sector name="$LegacySector" macro="$Home" space="player.galaxy"/>
+        <do_if value="$LegacySector">
+          <find_station_by_true_owner name="$LegacyStations" faction="$Faction" space="$LegacySector" checkoperational="true" multiple="true"/>
+          <do_for_each name="$Legacy" in="$LegacyStations">
+            <do_if value="$Legacy.plannedconstruction.sequence.count == 4 or $Legacy.plannedconstruction.sequence.count == 5">
+              <find_module name="$LegacyStorage" object="$Legacy" macro="macro.storage_arg_l_container_01_macro" checkoperational="true"/>
+              <find_module name="$LegacySmall" object="$Legacy" macro="macro.buildmodule_gen_ships_m_dockarea_01_macro" checkoperational="true"/>
+              <find_module name="$LegacyLarge" object="$Legacy" macro="macro.buildmodule_gen_ships_l_macro" checkoperational="true"/>
+              <find_module name="$LegacyXL" object="$Legacy" macro="macro.buildmodule_gen_ships_xl_macro" checkoperational="true"/>
+              <do_if value="$LegacyStorage and $LegacySmall and $LegacyLarge and $LegacyXL">
+                <find_module name="$LegacyClaim" object="$Legacy" macro="macro.defence_tel_claim_01_macro" checkoperational="true"/>
+                <set_value name="$LegacyPlan" exact="if $Faction == faction.scaleplate and $LegacyClaim then 'compubacter_cove_shipworks' else $Plan"/>
+                <set_build_plot object="$Legacy" x="30km" y="20km" z="30km"/>
+                <apply_construction_sequence station="$Legacy" sequence="$LegacyPlan" remove="true"/>
+                <debug_to_file name="'shipbuilding.log'" directory="'faction-expansion'" text="'HOME|legacy_upgraded|%1|%2|%3'.[player.age, $Faction.id, $Legacy.idcode]"/>
+              </do_if>
+            </do_if>
+          </do_for_each>
         </do_if>
       </actions>
     </library>

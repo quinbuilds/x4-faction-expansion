@@ -2,9 +2,9 @@
 
 Give five more factions a way to claim territory, let landless factions try to rebuild, and open diplomacy with the Scale Plate Pact in X4: Foundations 9.00. The pack contains six extensions, each with its own toggle in X4’s Extensions menu. Their names begin with **Faction Expansion Pack** so they are easy to identify together.
 
-The [1.4.0 pack ZIP](package/x4-faction-expansion-pack-1.4.0.zip) is available here. The mod is also listed on [Nexus Mods](https://www.nexusmods.com/x4foundations/mods/2682).
+The [1.4.1 pack ZIP](package/x4-faction-expansion-pack-1.4.1.zip) is available here. The mod is also listed on [Nexus Mods](https://www.nexusmods.com/x4foundations/mods/2682).
 
-Version 1.4.0 adds the optional Closed Loop Faction Equipment extension and gives the pack extensions a common name prefix. Version 1.3.2 corrects two expressions rejected by X4 while loading a new universe. Version 1.3.1 delays the home shipyard and garrison review loops until game time advances, including after every reset. It also fixes Scale Plate ship job selectors so X4 applies each change to a single job.
+Version 1.4.1 updates the faction home shipyard designs and migrates the original minimal standalone yards on load. Version 1.4.0 adds the optional Closed Loop Faction Equipment extension and gives the pack extensions a common name prefix. Version 1.3.2 corrects two expressions rejected by X4 while loading a new universe. Version 1.3.1 delays the home shipyard and garrison review loops until game time advances, including after every reset. It also fixes Scale Plate ship job selectors so X4 applies each change to a single job.
 
 ## Pack extensions
 
@@ -44,7 +44,9 @@ While Battle Surrender is active, these losses trigger conquest surrender rolls 
 
 Hatikvah’s Choice I, Savage Spur I, and Hewa’s Twin IV: The Cove gain access to local S/M, L, and XL fabrication for Hatikvah, Yaki, and the Scale Plate Pact, respectively. The extension first tries to expand the faction’s operational headquarters in its home sector. It preserves the existing plan, queues the missing modules through X4’s build storage, and waits for real construction wares. A fixed or cramped headquarters, or a missing headquarters, can instead receive a separate operational shipworks in that sector. If the home sector already has enough capacity across existing yards, the extension avoids adding another standalone station.
 
-In The Cove, an eligible ownerless sector can receive a Pact claim module through the same process. Existing foreign claims and ownership remain under X4’s normal rules. Upgrading from 1.2.0 keeps both previously provided stations and any manually added shipyards. Off-sector yards continue to offer production capacity.
+Standalone fallback yards use complete station designs: an Argon wharf-based layout for Hatikvah, a Teladi wharf-based layout for Scale Plate, and the player-created Duke’s Haven design for the Yaki. The Argon and Teladi layouts add L and XL fabrication bays. On loading an existing save, the add-on identifies the old four- or five-module standalone yards in those home sectors and replaces their station plans while keeping the station itself. A prior Scale Plate claim module is retained. Existing station orders remain attached in the isolated Yaki test; the other migrations still need in-game verification. Construction materials for ships must still be delivered.
+
+In The Cove, an eligible ownerless sector can receive a Pact claim module through the same process. Existing foreign claims and ownership remain under X4’s normal rules. Off-sector yards continue to offer production capacity.
 
 Scale Plate job ships use shipyard construction for initial population and replacements. The deep-space scavenger encounter job is disabled. The job patch includes additions from VRO, Ship Variation Expansion, and Skull and Bones when those extensions load before it. The home shipyard setup works without those ship packs and does not grant extra hulls. Use script logging to see which sites queued an HQ expansion and which used a standalone yard.
 
