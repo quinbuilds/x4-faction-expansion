@@ -2,9 +2,9 @@
 
 Give five more factions a way to claim territory, let landless factions try to rebuild, and open diplomacy with the Scale Plate Pact in X4: Foundations 9.00. The pack contains six extensions, each with its own toggle in X4’s Extensions menu. Their names begin with **Faction Expansion Pack** so they are easy to identify together.
 
-The [1.4.1 pack ZIP](package/x4-faction-expansion-pack-1.4.1.zip) is available here. The mod is also listed on [Nexus Mods](https://www.nexusmods.com/x4foundations/mods/2682).
+The [1.4.2 pack ZIP](package/x4-faction-expansion-pack-1.4.2.zip) is available here. The mod is also listed on [Nexus Mods](https://www.nexusmods.com/x4foundations/mods/2682).
 
-Version 1.4.1 updates the faction home shipyard designs and migrates the original minimal standalone yards on load. Version 1.4.0 adds the optional Closed Loop Faction Equipment extension and gives the pack extensions a common name prefix. Version 1.3.2 corrects two expressions rejected by X4 while loading a new universe. Version 1.3.1 delays the home shipyard and garrison review loops until game time advances, including after every reset. It also fixes Scale Plate ship job selectors so X4 applies each change to a single job.
+Version 1.4.2 preserves Dynamic Universe’s relation lock when Scale Plate is a vassal. Version 1.4.1 updates the faction home shipyard designs and migrates the original minimal standalone yards on load. Version 1.4.0 adds the optional Closed Loop Faction Equipment extension and gives the pack extensions a common name prefix. Version 1.3.2 corrects two expressions rejected by X4 while loading a new universe. Version 1.3.1 delays the home shipyard and garrison review loops until game time advances, including after every reset. It also fixes Scale Plate ship job selectors so X4 applies each change to a single job.
 
 ## Pack extensions
 
@@ -14,7 +14,7 @@ Version 1.4.1 updates the faction home shipyard designs and migrates the origina
 
 **Territorial recovery.** Every 30 game minutes, an active, claim-capable NPC faction with an operational station and no owned or contested sector can attempt one recovery project. This includes the five factions above and the Xenon. The faction first looks for a viable unowned sector where it already has a station. It can add an Administration Centre to a suitable idle station or queue a new outpost. If there is no viable sector with one of its stations, it can look for an empty sector one active gate or superhighway away from its operations. Construction still requires delivered wares.
 
-**Scale Plate Pact diplomacy.** The pack unlocks the Pact’s faction reputation so it can change from its current value. The Pact can take part in diplomatic incidents and send a diplomat under the game’s usual rules. Recruiting its diplomat still requires a working embassy and friendly standing.
+**Scale Plate Pact diplomacy.** The pack unlocks the Pact’s faction reputation so it can change from its current value, unless Dynamic Universe has locked it as a vassal. The Pact can take part in diplomatic incidents and send a diplomat under the game’s usual rules. Recruiting its diplomat still requires a working embassy and friendly standing.
 
 **Pirate relations.** The pack changes the affected hostile defaults among Duke’s Buccaneers, the Yaki, the Scale Plate Pact, Fallen Families, and Vigour Syndicate to neutral. It preserves the existing friendship between the Pact and Fallen Families. Vigour Syndicate is included when Tides of Avarice is active. In an existing save, the one-time update applies only to the affected pairs still at their original hostile defaults in both directions, subject to diplomacy locks.
 

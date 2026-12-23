@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<content id="compubacter_more_faction_sector_claims" name="Faction Expansion Pack: Sector Claims" version="153" description="Enables territorial recovery for factions with surviving stations and sector claims for five additional factions. Enables Scale Plate Pact diplomacy." author="compubacter" save="0" enabled="1" sync="false">
+<content id="compubacter_more_faction_sector_claims" name="Faction Expansion Pack: Sector Claims" version="154" description="Enables territorial recovery for factions with surviving stations and sector claims for five additional factions. Enables Scale Plate Pact diplomacy." author="compubacter" save="0" enabled="1" sync="false">
   <dependency version="900"/>
   <dependency id="ego_dlc_split" optional="false"/>
   <dependency id="ego_dlc_terran" optional="false"/>
