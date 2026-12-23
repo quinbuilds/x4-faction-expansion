@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<content id="compubacter_du_battle_surrender" name="Dynamic Universe: Battle Surrender" description="Roll for surrender when an eligible enemy destroys a strategic asset." version="101" save="0" enabled="1">
+<content id="compubacter_du_battle_surrender" name="Faction Expansion Pack: Battle Surrender" description="Roll for surrender when an eligible enemy destroys a strategic asset." version="101" save="0" enabled="1">
   <dependency id="ws_3742075036" version="104" optional="false" name="Dynamic Universe" />
   <dependency version="900" />
 </content>
