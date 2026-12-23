@@ -9,7 +9,7 @@
       <actions>
         <!-- Setup also signals on save load. The diplomacy table exists in the main universe. -->
         <do_if value="@md.Diplomacy.Start.$DiplomacyFactionTable.{faction.scaleplate}">
-          <do_if value="faction.scaleplate.isrelationlocked">
+          <do_if value="faction.scaleplate.isrelationlocked and not @md.$DUDynamicVarTable.$DUVassalTable.{faction.scaleplate}">
             <set_faction_relation_locked faction="faction.scaleplate" locked="false"/>
           </do_if>
           <run_actions ref="md.Diplomacy.Diplomacy_ActivateFactionLibrary">
